@@ -464,11 +464,11 @@
   "csv-to-json": {
     "tr": {
       "heading": "CSV → JSON",
-      "text": "Başlıklı CSV tablosunu JSON nesnelerine dönüştür. Her hücre metin kalır; baştaki sıfırlar ve büyük sayı metinleri korunur. En fazla 100.000 girdi, 2.000.000 çıktı karakteri, 1.000 veri satırı, 100 sütun ve 10.000 veri hücresi. CSV çıktısı tırnaklı alanlar ve CRLF kullanır. Girdide tırnak içi ayraç, kaçırılmış tırnak ve çok satırlı hücreler desteklenir; satır genişlikleri eşit, başlıklar dolu ve benzersiz olmalıdır."
+      "text": "Başlıklı CSV tablosunu JSON nesnelerine dönüştür. Her hücre metin kalır; baştaki sıfırlar ve büyük sayı metinleri korunur. En fazla 100.000 girdi, 2.000.000 çıktı karakteri, 1.000 veri satırı, 100 sütun ve 10.000 veri hücresi. Girdide tırnak içi ayraç, kaçırılmış tırnak ve çok satırlı hücreler desteklenir; satır genişlikleri eşit, başlıklar dolu ve benzersiz olmalıdır."
     },
     "en": {
       "heading": "CSV to JSON",
-      "text": "Convert a header-based CSV table to JSON objects. Every cell stays a string, preserving leading zeros and large integer text. Up to 100,000 input and 2,000,000 output characters, 1,000 data rows, 100 columns and 10,000 data cells. CSV uses quoted fields and CRLF output. CSV input supports quoted delimiters, escaped quotes and multiline cells; rows must have equal width and headers must be nonempty and unique."
+      "text": "Convert a header-based CSV table to JSON objects. Every cell stays a string, preserving leading zeros and large integer text. Up to 100,000 input and 2,000,000 output characters, 1,000 data rows, 100 columns and 10,000 data cells. CSV input supports quoted delimiters, escaped quotes and multiline cells; rows must have equal width and headers must be nonempty and unique."
     }
   },
   "slug-generator": {

@@ -1,4 +1,5 @@
 import { parseHTML } from 'linkedom';
+import { loadToolHelp, renderToolHelp } from './tool-help.mjs';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { catalog, dictionaries, escapeHtml as esc, siteBase, rootUrl, localePath } from './i18n.mjs';
@@ -9,6 +10,7 @@ const examples=JSON.parse(await readFile('src/data/tool-examples.json','utf8'));
 const guides=JSON.parse(await readFile(new URL('../src/data/tool-guides.json',import.meta.url),'utf8'));
 const articles=JSON.parse(await readFile('src/data/usage-articles.json','utf8'));
 const tools = JSON.parse(await readFile(new URL('../src/data/tools.json', import.meta.url), 'utf8'));
+const toolHelp = await loadToolHelp(tools);
 const locales=catalog.map(({code})=>({code,path:localePath(code)}));
 for (const locale of locales) {
  const file=join(dist,locale.path,'index.html');
@@ -51,7 +53,8 @@ for(const tool of tools){
   const words=['guideHow','guideFaq','guidePrivacyQuestion','guideFreeQuestion','guideFormatQuestion','guideWebp','guideJpeg','guidePng'].map((key)=>d[key]);
   const titleText=d[tool.title]||dictionaries.en[tool.title];
   const descText=d[tool.desc]||dictionaries.en[tool.desc];
-  const focusTool=Boolean(tool.seoTitle);
+  const detailedHelp=toolHelp[tool.slug]?.[locale.code];
+  const focusTool=Boolean(tool.seoTitle || detailedHelp);
   const pageTitle=(tool.seoTitle ? d[tool.seoTitle] : titleText)+' — MiniKit';
   const template=templates.get(locale.code);
   let html=template.html.replace('<!-- TOOL_SLOT -->',template.cards.get(tool.anchor));
@@ -66,7 +69,7 @@ for(const tool of tools){
   const head='<link rel="canonical" href="'+xml(toolUrl)+'" />'+alternatives.map((a)=>'<link rel="alternate" hreflang="'+a.code+'" href="'+xml(a.url)+'" />').join('')+'<link rel="alternate" hreflang="x-default" href="'+xml(defaultUrl)+'" />';
   html=html.replace(/<meta property="og:url"[^>]*>/gi,'');
   html=html.replace('</head>',head+'<meta property="og:url" content="'+xml(toolUrl)+'" /></head>');
-  const steps=tool.steps.map((k)=>'<li>'+esc(d[k]||dictionaries.en[k]||k)+'</li>').join('');
+  const steps=(detailedHelp ? detailedHelp.steps : tool.steps.map(k=>d[k]||dictionaries.en[k]||k)).map(step=>'<li>'+esc(step)+'</li>').join('');
   const target='#'+tool.anchor;
   html=html.replace(/<h1([^>]*)data-i18n="heroTitle"([^>]*)>([\s\S]*?)<\/h1>/, '<h2$1data-i18n="heroTitle"$2>$3</h2>');
   html=html.replace(/<body([^>]*)>/, '<body$1 data-current-tool="'+tool.anchor+'">');
@@ -81,8 +84,9 @@ for(const tool of tools){
   const freeAnswer=d.heroProof||dictionaries.en.heroProof;
   const faq='<section class="seo-faq"><h2>'+esc(words[1])+'</h2><details><summary>'+esc(words[2])+'</summary><p>'+esc(privacyAnswer)+'</p></details><details><summary>'+esc(words[3])+'</summary><p>'+esc(freeAnswer)+'</p></details></section>';
   const sample=examples[tool.slug];
-  const example=sample?'<section class="tool-example"><h2>'+esc(labels[locale.code].example)+'</h2><pre dir="ltr">'+esc(sample[0])+'</pre><p aria-hidden="true">↓</p><pre dir="ltr">'+esc(sample[1])+'</pre></section>':'';
-  html=html.replace('</main>',(focusTool?'<section class="seo-guide tool-usage-guide">'+guideBody+'</section>':'')+example+(focusTool?relatedHtml:'')+faq+(['tr','en'].includes(locale.code)&&articles.some(article=>article.toolSlugs.includes(tool.slug))?'<aside class="related-tools usage-reading"><h2>'+esc(locale.code==='tr'?'Uygulamalı rehberler':'Practical guides')+'</h2><ul>'+articles.filter(article=>article.toolSlugs.includes(tool.slug)).map(article=>'<li><a href="'+siteBase+locale.path+'guides/'+article.slug+'/">'+esc(article[locale.code].title)+'</a></li>').join('')+'</ul><a href="'+siteBase+locale.path+'guides/">'+esc(locale.code==='tr'?'Tüm kullanım rehberleri':'All usage guides')+'</a></aside>':'')+'</main>');
+  const helpLinks=detailedHelp?'':'<aside class="tool-help-translations"><a lang="en" hreflang="en" href="'+siteBase+'en/tools/'+tool.slug+'/#tool-help">English: worked example &amp; troubleshooting</a> · <a lang="tr" hreflang="tr" href="'+siteBase+'tools/'+tool.slug+'/#tool-help">Türkçe: örnek ve sorun giderme</a></aside>';
+  const example=detailedHelp?renderToolHelp(detailedHelp,locale.code):sample?'<section class="tool-example"><h2>'+esc(labels[locale.code].example)+'</h2><pre dir="ltr">'+esc(sample[0])+'</pre><p aria-hidden="true">↓</p><pre dir="ltr">'+esc(sample[1])+'</pre></section>':'';
+  html=html.replace('</main>',(focusTool?'<section class="seo-guide tool-usage-guide">'+guideBody+'</section>':'')+example+helpLinks+(focusTool?relatedHtml:'')+faq+(['tr','en'].includes(locale.code)&&articles.some(article=>article.toolSlugs.includes(tool.slug))?'<aside class="related-tools usage-reading"><h2>'+esc(locale.code==='tr'?'Uygulamalı rehberler':'Practical guides')+'</h2><ul>'+articles.filter(article=>article.toolSlugs.includes(tool.slug)).map(article=>'<li><a href="'+siteBase+locale.path+'guides/'+article.slug+'/">'+esc(article[locale.code].title)+'</a></li>').join('')+'</ul><a href="'+siteBase+locale.path+'guides/">'+esc(locale.code==='tr'?'Tüm kullanım rehberleri':'All usage guides')+'</a></aside>':'')+'</main>');
   const schema={'@context':'https://schema.org','@graph':[
    {'@type':'WebApplication',name:titleText,applicationCategory:'UtilitiesApplication',operatingSystem:'Any',isAccessibleForFree:true,description:descText,url:toolUrl,inLanguage:locale.code,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}},
    {'@type':'FAQPage',mainEntity:[
