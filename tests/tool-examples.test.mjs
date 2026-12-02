@@ -105,3 +105,22 @@ test('focused tool examples match sorting and percentage behavior',()=>{
  assert.equal(examples['percentage-calculator'][0],'200 × 15%');
  assert.equal(String(calculatePercentage(15,200,'of')),examples['percentage-calculator'][1]);
 });
+
+test('published HTML entity example matches the encoder including slash escaping', async()=>{
+ const {convertHtmlEntities}=await import('../src/scripts/html-entities.ts');
+ const [input,expected]=examples['html-encoder-decoder'];
+ assert.equal(convertHtmlEntities(input),expected);
+ assert.equal(convertHtmlEntities(expected,true),input);
+});
+
+test('published Markdown example retains paragraph structure after sanitizing', async()=>{
+ const {parseHTML}=await import('linkedom');
+ const {marked}=await import('marked');
+ const {safeMarkup}=await import('../src/scripts/markup-core.ts');
+ const previous=globalThis.document;
+ try{
+  globalThis.document=parseHTML('<html><body></body></html>').document;
+  const [input,expected]=examples['markdown-preview'];
+  assert.equal(safeMarkup(marked.parse(input)),expected);
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous;}
+});

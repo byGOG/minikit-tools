@@ -21,7 +21,7 @@ const cards=[{id:'watermark',title:'watermarkTitle',desc:'watermarkDesc',slug:'i
  <button class="button-primary full" id={`${id}-apply`} data-i18n={id==='watermark'?'watermarkApply':id==='palette'?'paletteExtract':'image64Convert'} disabled>{id==='watermark'?tr.watermarkApply:id==='palette'?tr.paletteExtract:tr.image64Convert}</button>
  <div class="editor-preview"><img id={`${id}-preview`} hidden alt={tr[title]} data-i18n-alt={title}/></div>
  {id==='palette'&&<div class="palette-swatches" id="palette-colors"></div>}
- {id!=='watermark'&&<><label class="field-label" for={`${id}-output`} data-i18n="textResult">{tr.textResult}</label><textarea class="text-input textarea" id={`${id}-output`} readonly wrap="off"/><button class="button-secondary full" id={`${id}-copy`} data-i18n="copyResult" disabled>{tr.copyResult}</button></>}
+ {id!=='watermark'&&<><label class="field-label" for={`${id}-output`} data-i18n="textResult">{tr.textResult}</label><textarea class="text-input textarea" id={`${id}-output`} readonly dir="ltr" wrap="off"/><button class="button-secondary full" id={`${id}-copy`} data-i18n="copyResult" disabled>{tr.copyResult}</button></>}
  <p class="tool-feedback" id={`${id}-feedback`} role="status"></p>
  <button class="button-secondary full" id={`${id}-download`} data-i18n={id==='watermark'?'downloadPng':id==='palette'?'paletteDownload':'image64Download'} disabled>{id==='watermark'?tr.downloadPng:id==='palette'?tr.paletteDownload:tr.image64Download}</button>
  <div class="card-meta"><ShieldCheck size={14}/><span data-i18n="localImage">{tr.localImage}</span></div><a class="tool-more" data-tool-page={slug} href="#tools"><span data-i18n="navCta">{tr.navCta}</span><ArrowRight size={14}/></a>

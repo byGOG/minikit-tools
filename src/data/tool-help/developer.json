@@ -1,0 +1,886 @@
+{
+  "qr-code-generator": {
+    "tr": {
+      "steps": [
+        "QR içine koyacağın tam bağlantıyı veya kısa metni giriş alanına yaz; URL için https:// bölümünü ekle.",
+        "QR oluştur düğmesine bas ve yeni karekodun önizlemesinin görünmesini bekle; giriş değişirse yeniden oluştur.",
+        "PNG indir düğmesiyle dosyayı kaydet; paylaşmadan önce telefondan tarayıp hedef metni kontrol et."
+      ],
+      "example": {
+        "input": "https://example.com",
+        "output": "minikit-qr.png",
+        "explanation": "Bu giriş için beklenen çıktı, bağlantıyı taşıyan 400 × 400 piksellik PNG karekodudur. Dosya adı bağlantının kendisi değildir; tarayıcıya teslim edilen görselin adıdır."
+      },
+      "issues": [
+        "Baştaki ve sondaki boşluklar kırpılır; boş giriş ve 1.200 karakteri aşan kaynak kabul edilmez.",
+        "Karekodun oluşması bağlantının güvenilir veya erişilebilir olduğunu kanıtlamaz. Baskıda beyaz kenarı kesmek taramayı zorlaştırabilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter the complete link or short text to put inside the code; include https:// when entering a web address.",
+        "Press Generate QR and wait for the new square preview to appear; generate again after editing the input.",
+        "Download the PNG, then scan it with a phone to check its destination before sharing or printing."
+      ],
+      "example": {
+        "input": "https://example.com",
+        "output": "minikit-qr.png",
+        "explanation": "The expected artifact for this input is a 400 × 400 pixel PNG encoding the link. The displayed filename names the downloaded image, rather than the encoded destination."
+      },
+      "issues": [
+        "Leading and trailing whitespace is trimmed. Empty input and source text exceeding 1,200 characters are rejected.",
+        "Generating a code does not establish that its destination is safe or reachable. Cutting away the white margin can make printed codes harder to scan."
+      ]
+    }
+  },
+  "json-formatter": {
+    "tr": {
+      "steps": [
+        "JSON belgesini alana yapıştır; nesne anahtarlarını ve metin değerlerini çift tırnak içine al.",
+        "Okunabilir girinti için biçimlendir, tek satıra yakın çıktı için küçült düğmesine bas.",
+        "Sonuçtaki anahtarları ve değerleri kontrol edip kopyala; kaynak değiştirildiğinde işlemi tekrar çalıştır."
+      ],
+      "example": {
+        "input": "{\"b\":2,\"a\":1}",
+        "output": "{\n  \"b\": 2,\n  \"a\": 1\n}",
+        "explanation": "Örnek iki boşluklu girinti ekler ve b, a anahtar sırasını korur. Araç sayı yazımını ve yinelenen anahtarları yeniden serileştirerek değiştirmez; biçim düzenler."
+      },
+      "issues": [
+        "Yorum, tek tırnak ve son virgül geçerli JSON değildir; sözdizimini düzeltmeden çıktı oluşmaz.",
+        "100.000 karakter giriş, 100 iç içe düzey ve 2.000.000 karakter çıktı sınırları vardır. Biçimlendirme şema veya iş kuralı doğrulaması değildir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste a JSON document; use double quotes for object keys and string values.",
+        "Choose Format for readable indentation, or Minify to remove formatting whitespace.",
+        "Review the resulting keys and values, then copy the output; rerun the conversion after changing the source."
+      ],
+      "example": {
+        "input": "{\"b\":2,\"a\":1}",
+        "output": "{\n  \"b\": 2,\n  \"a\": 1\n}",
+        "explanation": "The example adds two-space indentation while preserving the original b, a key order. Number spellings and duplicate keys are retained rather than changed by reserializing parsed values."
+      },
+      "issues": [
+        "Comments, single quotes, and trailing commas are invalid JSON. Fix syntax errors before attempting to format again.",
+        "Limits are 100,000 input characters, 100 nesting levels, and 2,000,000 output characters. Formatting does not validate your application schema or business rules."
+      ]
+    }
+  },
+  "base64-converter": {
+    "tr": {
+      "steps": [
+        "Metni UTF-8 olarak kodlamak için normal metni giriş alanına yapıştır.",
+        "Kodla düğmesine bas; ters yönde çalışırken Base64 metnini yapıştırıp çöz düğmesini kullan.",
+        "Çıktıyı kopyala; çözme sonucunun beklediğin metin olduğunu kontrol ederek aktar."
+      ],
+      "example": {
+        "input": "Merhaba",
+        "output": "TWVyaGFiYQ==",
+        "explanation": "Merhaba metninin UTF-8 baytları örnekteki Base64 çıktısını verir. Kodlama, veriyi taşınabilir bir metin gösterimine çevirir; şifreleme veya parola koruması sağlamaz."
+      },
+      "issues": [
+        "Çözme standart Base64 alfabesini bekler; Base64url içindeki - ve _ karakterlerini doğrudan kullanma. Boşluk ve satır sonları yok sayılır.",
+        "Girdi en fazla 100.000 karakterdir. UTF-8 olmayan ikili veriler veya hatalı dolgu reddedilir; resim dosyasını çözmek için metin çözümünü kullanma."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste ordinary text into the input when you want to encode its UTF-8 bytes.",
+        "Press Encode; for the reverse direction, paste Base64 text and press Decode.",
+        "Copy the result and inspect decoded text before moving it into another application."
+      ],
+      "example": {
+        "input": "Merhaba",
+        "output": "TWVyaGFiYQ==",
+        "explanation": "The UTF-8 bytes of Merhaba produce the Base64 shown here. Encoding creates a transportable text representation; it does not encrypt information or protect it with a password."
+      },
+      "issues": [
+        "Decoding expects the standard Base64 alphabet. Base64url characters - and _ are not accepted directly; spaces and line breaks are ignored.",
+        "Input is limited to 100,000 characters. Invalid padding and binary bytes that are not valid UTF-8 are rejected; this text decoder is not an image-file decoder."
+      ]
+    }
+  },
+  "url-encoder-decoder": {
+    "tr": {
+      "steps": [
+        "Tek bir sorgu değeri veya yol bileşeni gibi kodlanacak metni girişe yapıştır.",
+        "Kodla düğmesini kullan; yüzde kodlu bir bileşeni geri almak için çöz düğmesine bas.",
+        "Sonucu ilgili URL alanına eklemeden önce boşluk ve artı işaretinin doğru korunduğunu kontrol et."
+      ],
+      "example": {
+        "input": "a b+c",
+        "output": "a%20b%2Bc",
+        "explanation": "Örnek boşluğu %20, gerçek artı işaretini %2B yapar. Araç encodeURIComponent davranışını kullanır; tam URL kurucusu değildir ve protokol ayırıcılarını da kodlar."
+      },
+      "issues": [
+        "Çözme sırasında + karakteri boşluğa dönüşmez. Form verisinden gelen a+b bu araçta a+b olarak kalır.",
+        "Eksik % kaçışı veya geçersiz UTF-8 bayt dizisi çözme hatası verir. Girdi 100.000 karakterle sınırlıdır; zaten kodlu metni yeniden kodlamak % işaretlerini de değiştirir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste the text for a single query value or path component into the input.",
+        "Use Encode, or choose Decode when the source already contains percent escapes.",
+        "Before inserting the result into a URL, check that spaces and literal plus signs have the intended meaning."
+      ],
+      "example": {
+        "input": "a b+c",
+        "output": "a%20b%2Bc",
+        "explanation": "The example maps a space to %20 and a literal plus to %2B. This uses encodeURIComponent behavior; it is not a complete URL builder and also encodes protocol separators."
+      },
+      "issues": [
+        "Decoding does not turn + into a space. Form-style input a+b therefore remains a+b in this tool.",
+        "Incomplete percent escapes and invalid UTF-8 sequences cause decoding errors. Input is limited to 100,000 characters; encoding already encoded text also changes its percent signs."
+      ]
+    }
+  },
+  "uuid-generator": {
+    "tr": {
+      "steps": [
+        "Üretilecek UUID sayısını 1 ile 100 arasında bir tam sayı olarak gir.",
+        "Üret düğmesine bas; her satırda bir UUID v4 oluştuğunu kontrol et.",
+        "Kimlikleri kopyalayıp gereken kayıt alanlarına aktar; yeni bir grup gerekiyorsa tekrar üret."
+      ],
+      "example": {
+        "input": "1",
+        "output": "xxxxxxxx-xxxx-4xxx-[89ab]xxx-xxxxxxxxxxxx",
+        "explanation": "Çıktı bir biçim şablonudur; x bir onaltılık basamağı, köşeli parantez tek bir olası basamağı anlatır. Gerçek üretimde her çalıştırmada farklı rastgele kimlikler beklenir."
+      },
+      "issues": [
+        "Sıfır, kesirli sayı veya 100 üzerindeki adet reddedilir. Sabit bir UUID örneğini tüm kayıtlar için tekrar kullanma.",
+        "UUID bir parola veya erişim belirteci değildir. Rastgele üretim çakışma olasılığını çok düşürür; veritabanındaki benzersizlik kısıtını kaldırmanın gerekçesi olmaz."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter a whole-number count between 1 and 100 for the UUIDs you need.",
+        "Press Generate and check that the result contains one version 4 UUID per line.",
+        "Copy the identifiers into your record fields; generate another batch when you need additional identifiers."
+      ],
+      "example": {
+        "input": "1",
+        "output": "xxxxxxxx-xxxx-4xxx-[89ab]xxx-xxxxxxxxxxxx",
+        "explanation": "The output shown is a shape illustration: x means a hexadecimal digit and the bracketed alternatives mean one possible digit. Actual runs are random and should produce different identifiers."
+      },
+      "issues": [
+        "Zero, fractional counts, and counts above 100 are rejected. Do not reuse a fixed illustrative UUID for every record.",
+        "A UUID is not a password or access token. Random generation makes collisions very unlikely, but does not replace a database uniqueness constraint."
+      ]
+    }
+  },
+  "sha256-hash": {
+    "tr": {
+      "steps": [
+        "Özetini hesaplamak istediğin metni alana tam olarak yapıştır; satır sonlarını da girdinin parçası say.",
+        "SHA-256 hesapla düğmesine bas ve 64 onaltılık karakterli sonucu bekle.",
+        "Özeti kopyala; başka bir sistemle karşılaştırırken aynı metin ve UTF-8 kodlamasının kullanıldığından emin ol."
+      ],
+      "example": {
+        "input": "abc",
+        "output": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "explanation": "abc metni, sonunda satır sonu olmadan bu özeti verir. Bir harf, boşluk veya satır sonu değişirse farklı bir özet beklenir; büyük ve küçük harf eşdeğer sayılmaz."
+      },
+      "issues": [
+        "Bu alan metni özetler, seçili bir dosyanın ham baytlarını değil. Dosyalar için dosya SHA-256 aracını kullan.",
+        "SHA-256 geri çözülebilen şifreleme değildir ve tek başına parola saklama yöntemi değildir. 100.000 karakteri aşan veya bozuk Unicode içeren metin reddedilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste the exact text to hash, treating spaces and line endings as part of the input.",
+        "Press Compute SHA-256 and wait for the 64-character hexadecimal result.",
+        "Copy the digest; when comparing with another system, ensure it uses the same text and UTF-8 encoding."
+      ],
+      "example": {
+        "input": "abc",
+        "output": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "explanation": "The text abc with no trailing newline produces this digest. A changed letter, space, or line ending should produce a different digest; uppercase and lowercase text are distinct."
+      },
+      "issues": [
+        "This field hashes text rather than the raw bytes of a selected file. Use the file SHA-256 checker for downloaded files.",
+        "SHA-256 is not reversible encryption and is not a password-storage method by itself. Text exceeding 100,000 characters or containing malformed Unicode is rejected."
+      ]
+    }
+  },
+  "unix-timestamp-converter": {
+    "tr": {
+      "steps": [
+        "Zaman damgasının saniye mi milisaniye mi olduğunu seç ve sayısal değeri gir.",
+        "Tarihe çevir düğmesine bas; ters yönde UTC tarih alanını doldurup zaman damgasına çevir.",
+        "ISO çıktısındaki Z işaretini UTC olarak yorumla ve sonucu kopyala; yerel saatle karıştırma."
+      ],
+      "example": {
+        "input": "0 (seconds)",
+        "output": "1970-01-01T00:00:00.000Z",
+        "explanation": "Saniye biriminde sıfır Unix başlangıcını verir. Aynı anı başka saat diliminde gösteren uygulama farklı saat gösterebilir; bu, zaman damgasının değiştiği anlamına gelmez."
+      },
+      "issues": [
+        "Saniye alanı en fazla üç ondalık basamak, milisaniye alanı yalnız tam sayı kabul eder. Yanlış birim tarihi çok uzaklaştırır.",
+        "Tarih girişi UTC kabul edilir; geçersiz takvim günleri ve 0001–9999 dışındaki yıllar reddedilir. Şimdi düğmesi alanları doldurur; dönüşüm için ilgili düğmeye bas."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Select seconds or milliseconds to match your timestamp, then enter its numeric value.",
+        "Press Convert to date; for the reverse direction, fill in the UTC date field and convert to a timestamp.",
+        "Read the Z suffix as UTC and copy the result without confusing it with local wall-clock time."
+      ],
+      "example": {
+        "input": "0 (seconds)",
+        "output": "1970-01-01T00:00:00.000Z",
+        "explanation": "Zero seconds gives the Unix epoch shown here. An application displaying the same instant in another time zone may show a different clock time without changing the underlying timestamp."
+      },
+      "issues": [
+        "Seconds allow up to three decimal places; milliseconds require an integer. Choosing the wrong unit can move the date dramatically.",
+        "Date input is interpreted as UTC. Invalid calendar days and years outside 0001–9999 are rejected. Now fills the fields; press a conversion button to obtain output."
+      ]
+    }
+  },
+  "html-encoder-decoder": {
+    "tr": {
+      "steps": [
+        "HTML içinde metin olarak göstermek istediğin karakterleri alana yapıştır.",
+        "Kodla ile özel karakterleri varlıklara dönüştür; varlık metnini çözmek için çöz düğmesine bas.",
+        "Çıktıyı kopyala ve kullanacağın HTML bağlamında metin olarak göründüğünü kontrol et."
+      ],
+      "example": {
+        "input": "<b>A & B</b>",
+        "output": "&lt;b&gt;A &amp; B&lt;&sol;b&gt;",
+        "explanation": "Örnekte açılı ayraçlar ve ampersand varlıklara dönüşür. Böylece b etiketi bir metin düğümünde yazı olarak temsil edilebilir; araç belgeyi çalıştırmaz veya görsel önizleme yapmaz."
+      },
+      "issues": [
+        "Çözülmüş metni doğrudan innerHTML gibi bir alana yerleştirmek etkin HTML oluşturabilir. Varlık çözme, güvenlik temizleyicisi değildir.",
+        "Girdi en fazla 100.000 karakterdir; çıktı 2.000.000 karakteri aşamaz. Zaten kodlanmış bir metni tekrar kodlamak & işaretlerini yeniden kodlar ve farklı bir sonuç üretir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste the characters you want to represent as text inside HTML.",
+        "Choose Encode to turn special characters into entities, or Decode to turn entity text back into characters.",
+        "Copy the output and check how it is used in its intended HTML context."
+      ],
+      "example": {
+        "input": "<b>A & B</b>",
+        "output": "&lt;b&gt;A &amp; B&lt;&sol;b&gt;",
+        "explanation": "The example encodes angle brackets and the ampersand, allowing the b tag to be represented as writing in a text node. The tool does not execute the document or provide a visual rendering."
+      },
+      "issues": [
+        "Putting decoded output directly into innerHTML can create active HTML. Entity decoding is not a security sanitizer.",
+        "Input is limited to 100,000 characters and output to 2,000,000 characters. Encoding text that already contains entities encodes its ampersands again, producing a different representation."
+      ]
+    }
+  },
+  "jwt-viewer": {
+    "tr": {
+      "steps": [
+        "Üç parçalı JWT metnini girişe yapıştır; bu araç için anahtar veya parola gerekmez.",
+        "İçeriği göster düğmesine bas ve başlık ile yük JSON alanlarını ayrı ayrı incele.",
+        "Gerekirse birleşik JSON çıktısını kopyala; kimlik veya yetki kararı vermek için doğrulama yapan uygulamaya dön."
+      ],
+      "example": {
+        "input": "eyJhbGciOiJub25lIn0.eyJzdWIiOiIxMjMifQ.",
+        "output": "{\n  \"header\": {\n    \"alg\": \"none\"\n  },\n  \"payload\": {\n    \"sub\": \"123\"\n  }\n}",
+        "explanation": "Örnek alg değeri none olan imzasız bir yapının yalnız okunabilen içeriğini gösterir. Çıktının oluşması belirtecin kabul edilmesi veya güvenilir olması anlamına gelmez."
+      },
+      "issues": [
+        "İmza, süre, düzenleyen ve hedef kitle doğrulanmaz. Çözülen sub veya rol alanları saldırgan tarafından yazılmış olabilir.",
+        "Beş parçalı şifreli JWE desteklenmez. Başlık ve yük Base64url kodlu UTF-8 JSON nesneleri olmalıdır; bozuk yapı ve 100.000 karakter üzerindeki giriş reddedilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste a three-part JWT into the input; no key or password is required for this viewer.",
+        "Press Show contents and inspect the header and payload as separate JSON objects.",
+        "Copy the combined JSON if useful, then return to an application that actually validates tokens before making identity or access decisions."
+      ],
+      "example": {
+        "input": "eyJhbGciOiJub25lIn0.eyJzdWIiOiIxMjMifQ.",
+        "output": "{\n  \"header\": {\n    \"alg\": \"none\"\n  },\n  \"payload\": {\n    \"sub\": \"123\"\n  }\n}",
+        "explanation": "This example shows the readable contents of an unsigned structure with alg set to none. Producing output does not mean the token has been accepted or can be trusted."
+      },
+      "issues": [
+        "The signature, expiry, issuer, and audience are not verified. Decoded sub or role claims may have been written by an attacker.",
+        "Encrypted five-part JWE is unsupported. Header and payload must be Base64url-encoded UTF-8 JSON objects; malformed structures and input above 100,000 characters are rejected."
+      ]
+    }
+  },
+  "number-base-converter": {
+    "tr": {
+      "steps": [
+        "Dönüştürülecek tam sayıyı yaz; kaynak ve hedef tabanı 2 ile 36 arasında seç.",
+        "Dönüştür düğmesine bas ve hedef tabandaki basamakları kontrol et.",
+        "Sonucu kopyala; ters dönüşüm denemek istersen tabanları yer değiştirip çıktıyı girişe yapıştır."
+      ],
+      "example": {
+        "input": "ff; 16 → 10",
+        "output": "255",
+        "explanation": "Onaltılık ff sayısı onluk 255 olur. Harfli basamaklar büyük veya küçük yazılabilir; çıktı küçük harfle verilir. Büyük tam sayılar BigInt ile işlenir ve kayan nokta yuvarlaması yapılmaz."
+      },
+      "issues": [
+        "0x, 0b gibi önekler veya ondalık kesir noktası ekleme. Kaynak tabanda bulunmayan bir basamak hata verir.",
+        "En fazla 4.096 basamak kabul edilir. Baştaki artı veya eksi kullanılabilir; çıktı baştaki sıfırları korumaz ve negatif sıfır sıfır olarak gösterilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter the integer and select source and destination bases between 2 and 36.",
+        "Press Convert and inspect the digits written in the destination base.",
+        "Copy the result; to check the reverse direction, swap the bases and paste the output as the new input."
+      ],
+      "example": {
+        "input": "ff; 16 → 10",
+        "output": "255",
+        "explanation": "Hexadecimal ff becomes decimal 255. Letter digits may be entered in either case and output uses lowercase. Large integers are processed with BigInt without floating-point rounding."
+      },
+      "issues": [
+        "Do not include prefixes such as 0x or 0b, or a decimal fraction point. A digit outside the source base causes an error.",
+        "Up to 4,096 digits are accepted. A leading plus or minus is allowed; leading zeroes are not preserved and negative zero is displayed as zero."
+      ]
+    }
+  },
+  "css-minifier": {
+    "tr": {
+      "steps": [
+        "Küçültmek istediğin CSS stil kurallarını giriş alanına yapıştır; HTML style etiketlerini ekleme.",
+        "Küçült düğmesine bas ve çıkan CSS metninin oluşmasını bekle.",
+        "Sonucu kopyala veya CSS dosyası olarak indir; uygulamanda görünümü kontrol ederek kullan."
+      ],
+      "example": {
+        "input": "a { color: red; }",
+        "output": "a{color:red}",
+        "explanation": "Örnek gereksiz boşlukları ve son noktalı virgülü kaldırır. Araç yorumların çoğunu temizler, ünlemle başlayan özel yorumları korur; kuralları yeniden yapılandırma seçeneği kapalıdır."
+      },
+      "issues": [
+        "Eksik süslü ayraç veya geçersiz CSS ayrıştırma hatası verir. Bu alan Sass/Less derleyicisi ya da JavaScript küçültücüsü değildir.",
+        "Küçülmüş çıktının oluşması tüm tarayıcılarda aynı görünüm garantisi vermez. 100.000 karakter giriş ve 2.000.000 karakter çıktı sınırı vardır; özgün kaynak dosyanı ayrıca sakla."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste CSS style rules into the input without wrapping them in HTML style tags.",
+        "Press Minify and wait for the generated CSS text.",
+        "Copy the result or download the CSS file, then check the appearance in your application before adopting it."
+      ],
+      "example": {
+        "input": "a { color: red; }",
+        "output": "a{color:red}",
+        "explanation": "The example removes unnecessary whitespace and the final semicolon. Most comments are removed while special comments beginning with an exclamation mark are retained; rule restructuring is disabled."
+      },
+      "issues": [
+        "Missing braces or invalid CSS can cause parsing errors. This field is not a Sass/Less compiler or a JavaScript minifier.",
+        "Successful minification does not guarantee identical rendering in every browser. Input is limited to 100,000 characters and output to 2,000,000 characters; keep your original source separately."
+      ]
+    }
+  },
+  "json-to-csv": {
+    "tr": {
+      "steps": [
+        "Üst düzeyde düz nesnelerden oluşan bir JSON dizisi yapıştır; her nesneyi bir satır olarak düşün.",
+        "Virgül, noktalı virgül veya sekme ayırıcısını seç; elektronik tablo için formül korumasını açık tut.",
+        "Dönüştür düğmesine bas, başlıkları kontrol et ve CSV çıktısını kopyala veya indir."
+      ],
+      "example": {
+        "input": "[{\"name\":\"Ada\",\"score\":7}]",
+        "output": "\"name\",\"score\"\r\n\"Ada\",\"7\"",
+        "explanation": "Örnekte nesne anahtarları başlık satırı, değerleri veri satırı olur; tüm alanlar çift tırnaklanır. Sayı yazımı korunur, null ve eksik değerler boş hücreye dönüşür."
+      },
+      "issues": [
+        "İç içe nesne/dizi, boş nesne ve yinelenen anahtar desteklenmez. Sınırlar 1.000 satır, 100 sütun ve 10.000 veri hücresidir.",
+        "Formül koruması =, +, -, @ gibi işaretlerle başlayan metinlere tek tırnak ekleyebilir. Bu güvenlik değişikliği ters dönüşümde otomatik kaldırılmaz."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste a top-level JSON array of flat objects, treating each object as one table row.",
+        "Choose comma, semicolon, or tab as the delimiter; keep formula protection enabled for spreadsheet use.",
+        "Press Convert, check the headers, and copy or download the CSV output."
+      ],
+      "example": {
+        "input": "[{\"name\":\"Ada\",\"score\":7}]",
+        "output": "\"name\",\"score\"\r\n\"Ada\",\"7\"",
+        "explanation": "Object keys become the header row and values become the data row; every field is quoted. Number spellings are retained, while null and missing values become empty cells."
+      },
+      "issues": [
+        "Nested objects or arrays, empty objects, and duplicate keys are unsupported. Limits include 1,000 rows, 100 columns, and 10,000 data cells.",
+        "Formula protection may prefix text beginning with characters such as =, +, -, or @ with an apostrophe. A reverse conversion does not automatically remove that protective change."
+      ]
+    }
+  },
+  "csv-to-json": {
+    "tr": {
+      "steps": [
+        "İlk satırı sütun başlıkları olan CSV metnini yapıştır; başlıkları boş bırakma ve tekrarlama.",
+        "Kaynağın kullandığı virgül, noktalı virgül veya sekme ayırıcısını seç.",
+        "Dönüştür düğmesine bas; nesne sayısını ve alan adlarını kontrol edip JSON sonucunu kopyala veya indir."
+      ],
+      "example": {
+        "input": "name,score\nAda,7",
+        "output": "[\n  {\n    \"name\": \"Ada\",\n    \"score\": \"7\"\n  }\n]",
+        "explanation": "Örnekte score değeri 7 sayısı değil, \"7\" metni olur. Araç hücre türlerini tahmin etmez; böylece baştaki sıfırlar ve kimlik benzeri değerler metin olarak kalır."
+      },
+      "issues": [
+        "Her veri satırında başlıklarla aynı sayıda alan bulunmalıdır. Yanlış ayırıcı tek sütun veya satır genişliği hatası oluşturabilir.",
+        "Tırnak içindeki virgül ve satır sonları desteklenir; alan içindeki çift tırnak iki kez yazılmalıdır. En fazla 1.000 veri satırı, 100 sütun ve 10.000 veri hücresi kabul edilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste CSV whose first row contains column headers; do not leave headers blank or repeat them.",
+        "Select the comma, semicolon, or tab delimiter used by the source.",
+        "Press Convert, inspect object counts and field names, then copy or download the JSON result."
+      ],
+      "example": {
+        "input": "name,score\nAda,7",
+        "output": "[\n  {\n    \"name\": \"Ada\",\n    \"score\": \"7\"\n  }\n]",
+        "explanation": "The score value becomes the string \"7\", rather than the number 7. Cell types are not guessed, so leading zeroes and identifier-like values remain text."
+      },
+      "issues": [
+        "Every data row must have the same field count as the header. Choosing the wrong delimiter can produce a single column or a row-width error.",
+        "Quoted commas and line breaks are supported; quotes inside a quoted field must be doubled. Limits are 1,000 data rows, 100 columns, and 10,000 data cells."
+      ]
+    }
+  },
+  "xml-formatter": {
+    "tr": {
+      "steps": [
+        "Biçimlendirilecek XML belgesini alana yapıştır; açılış ve kapanış etiketlerini eşleştir.",
+        "Uygula düğmesine bas; ağaç yapısını girintili çıktıdan incele.",
+        "Çıktıyı kopyala; metin içeren öğeleri ve xml:space kullanılan bölümleri ayrıca kontrol et."
+      ],
+      "example": {
+        "input": "<root><item/></root>",
+        "output": "<root>\n  <item/>\n</root>",
+        "explanation": "Örnek kök ile alt öğeyi ayrı satırlara yerleştirir. Metin ve etiketin karıştığı içerik ile xml:space=\"preserve\" bölgeleri anlamı korumak için yeniden girintilenmez. Boş öğenin yazımı tarayıcı serileştiricisine bağlı olabilir."
+      },
+      "issues": [
+        "DOCTYPE ve ENTITY bildirimleri desteklenmez. Bu araç harici varlık çözmez, XSD veya DTD şema doğrulaması yapmaz.",
+        "Hatalı XML, 100.000 karakteri aşan giriş, 100 düzeyden derin yapı veya 10.000 düğümü aşan belge reddedilir. Biçimlendirme için tam ve tek köklü belge kullan."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste the XML document and ensure opening and closing element names match.",
+        "Press Apply and inspect the tree structure in the indented output.",
+        "Copy the result, paying particular attention to text-bearing elements and regions using xml:space."
+      ],
+      "example": {
+        "input": "<root><item/></root>",
+        "output": "<root>\n  <item/>\n</root>",
+        "explanation": "The example puts the root and child element on separate lines. Mixed text content and xml:space=\"preserve\" regions are not reindented so their meaning is retained. Empty-element spelling can depend on the browser serializer."
+      },
+      "issues": [
+        "DOCTYPE and ENTITY declarations are unsupported. The tool does not resolve external entities or validate XSD or DTD schemas.",
+        "Malformed XML, input above 100,000 characters, depth above 100, or documents exceeding 10,000 nodes are rejected. Supply a complete document with one root element."
+      ]
+    }
+  },
+  "url-parser": {
+    "tr": {
+      "steps": [
+        "http:// veya https:// ile başlayan tam web adresini giriş alanına yapıştır.",
+        "Uygula düğmesine bas; protokol, sunucu adı, yol, sorgu ve parçayı JSON çıktısında incele.",
+        "Tekrarlanan sorgu alanlarını query dizisindeki ayrı çiftler olarak oku ve sonucu kopyala."
+      ],
+      "example": {
+        "input": "https://example.com/a?x=1&x=2#top",
+        "output": "{\n  \"protocol\": \"https:\",\n  \"hostname\": \"example.com\",\n  \"port\": \"\",\n  \"origin\": \"https://example.com\",\n  \"pathname\": \"/a\",\n  \"query\": [\n    [\n      \"x\",\n      \"1\"\n    ],\n    [\n      \"x\",\n      \"2\"\n    ]\n  ],\n  \"fragment\": \"#top\",\n  \"hasCredentials\": false\n}",
+        "explanation": "Örnek x parametresinin iki değerini de korur. Çıktı burada okunabilir biçimde özetlenmiştir; araç JSON girintisini daha geniş gösterebilir. fragment içindeki # işareti değerin parçasıdır."
+      },
+      "issues": [
+        "Göreli yol, boşluk içeren URL ve http/https dışı protokol kabul edilmez. Varsayılan port çıktıdaki port alanında boş görünebilir.",
+        "Çözümleme adrese istek göndermez ve site güvenliğini denetlemez. Kullanıcı adı/parola gösterilmez; hasCredentials yalnız varlıklarını bildirir. Sorgudaki + boşluk olarak çözülebilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste a complete web address beginning with http:// or https://.",
+        "Press Apply and inspect protocol, hostname, path, query, and fragment in the JSON output.",
+        "Read repeated query parameters as separate pairs in the query array, then copy the result."
+      ],
+      "example": {
+        "input": "https://example.com/a?x=1&x=2#top",
+        "output": "{\n  \"protocol\": \"https:\",\n  \"hostname\": \"example.com\",\n  \"port\": \"\",\n  \"origin\": \"https://example.com\",\n  \"pathname\": \"/a\",\n  \"query\": [\n    [\n      \"x\",\n      \"1\"\n    ],\n    [\n      \"x\",\n      \"2\"\n    ]\n  ],\n  \"fragment\": \"#top\",\n  \"hasCredentials\": false\n}",
+        "explanation": "The example preserves both values of x. Output is compacted here for readability; the tool may display the nested arrays with more indentation. The # character is included in the fragment value."
+      },
+      "issues": [
+        "Relative paths, URLs containing spaces, and protocols other than http/https are rejected. A default port may appear as an empty port field.",
+        "Parsing does not fetch the address or assess site safety. Credentials are omitted; hasCredentials only reports their presence. A plus sign in the query may decode as a space."
+      ]
+    }
+  },
+  "json-to-yaml": {
+    "tr": {
+      "steps": [
+        "Geçerli JSON belgesini giriş alanına yapıştır; anahtarları çift tırnakla yaz.",
+        "Uygula düğmesine bas ve iki boşluklu girintili YAML sonucunu incele.",
+        "Çıktıyı kopyala; hedef uygulamanın beklediği alanların ve türlerin korunduğunu kontrol et."
+      ],
+      "example": {
+        "input": "{\"name\":\"Ada\",\"active\":true}",
+        "output": "name: Ada\nactive: true\n",
+        "explanation": "Örnek metin name alanını ve mantıksal active alanını YAML eşlemesine dönüştürür. Çıktı satır sonuyla biter; JSON içindeki görsel boşluklar veya anahtar tırnak biçimi korunmaz."
+      },
+      "issues": [
+        "Yinelenen anahtarlar ve hassasiyet kaybettirecek sayılar sessizce değiştirilmek yerine reddedilir. Büyük kimlikleri gerekirse JSON metin değeri olarak gir.",
+        "Girdi 100.000 karakter, yapı 100 düzey ve 10.000 düğümle sınırlıdır. YAML çıktısı yorum veya özgün JSON biçimlendirmesini taşımaz; hedef yapılandırmanın şemasını ayrıca doğrula."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste a valid JSON document, using double quotes around object keys.",
+        "Press Apply and inspect the YAML result with two-space indentation.",
+        "Copy the output and check that the field names and value types match what your destination application expects."
+      ],
+      "example": {
+        "input": "{\"name\":\"Ada\",\"active\":true}",
+        "output": "name: Ada\nactive: true\n",
+        "explanation": "The example converts the name string and active boolean into a YAML mapping. Output ends with a newline; visual JSON whitespace and the original key-quoting style are not retained."
+      },
+      "issues": [
+        "Duplicate keys and numbers that would lose precision are rejected instead of silently changed. Represent large identifiers as JSON strings when appropriate.",
+        "Input is limited to 100,000 characters, depth 100, and 10,000 nodes. YAML output does not preserve comments or original JSON formatting; validate the destination configuration schema separately."
+      ]
+    }
+  },
+  "yaml-to-json": {
+    "tr": {
+      "steps": [
+        "YAML 1.2 belgesini alana yapıştır; girintiler için sekme yerine boşluk kullan.",
+        "Uygula düğmesine bas ve üretilen JSON değer türlerini incele.",
+        "Sonucu kopyala; metin olarak kalması gereken numara veya mantıksal benzeri değerleri kaynakta tırnakla belirt."
+      ],
+      "example": {
+        "input": "name: Ada\nactive: true",
+        "output": "{\n  \"name\": \"Ada\",\n  \"active\": true\n}",
+        "explanation": "Örnek name değerini metne, active değerini true mantıksal değerine dönüştürür. Yorumlar JSON çıktısına aktarılmaz. Araç YAML 1.2 core şemasını kullanır; eski sürümlerin tür tahminleriyle aynı davranması beklenmemelidir."
+      },
+      "issues": [
+        "Anchor, alias, özel etiket ve birleştirme gibi gelişmiş YAML özellikleri desteklenmez. Eşleme anahtarları benzersiz metin olmalıdır.",
+        "Hassasiyet kaybettiren sayılar ve boş belge reddedilir. 100.000 karakter, 100 düzey ve 10.000 düğüm sınırını aşan belgeleri küçült; farklı belgeleri tek dönüşümde birleştirme."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste a YAML 1.2 document, using spaces rather than tabs for indentation.",
+        "Press Apply and inspect the value types in the generated JSON.",
+        "Copy the result; quote source values that must stay strings, especially number-like or boolean-like identifiers."
+      ],
+      "example": {
+        "input": "name: Ada\nactive: true",
+        "output": "{\n  \"name\": \"Ada\",\n  \"active\": true\n}",
+        "explanation": "The example converts name to a string and active to the boolean true. Comments are not included in JSON output. The tool uses the YAML 1.2 core schema, so do not expect the same type inference as older YAML versions."
+      },
+      "issues": [
+        "Advanced features such as anchors, aliases, custom tags, and merges are unsupported. Mapping keys must be unique strings.",
+        "Numbers that would lose precision and empty documents are rejected. Reduce documents exceeding 100,000 characters, depth 100, or 10,000 nodes; do not combine separate documents into one conversion."
+      ]
+    }
+  },
+  "json-compare": {
+    "tr": {
+      "steps": [
+        "Özgün JSON belgesini ilk alana, karşılaştırılacak belgeyi ikinci alana yapıştır.",
+        "Uygula düğmesine bas; added, removed ve changed kayıtlarını yol bilgileriyle oku.",
+        "before ve after değerlerini kontrol edip fark listesini kopyala; alanları değiştirdiğinde yeniden karşılaştır."
+      ],
+      "example": {
+        "input": "{\"x\":1}\n→\n{\"x\":2}",
+        "output": "[\n  {\n    \"path\": \"/x\",\n    \"kind\": \"changed\",\n    \"before\": 1,\n    \"after\": 2\n  }\n]",
+        "explanation": "Örnekte /x yolu 1 değerinden 2 değerine değişir. Nesne anahtar sırası eşitliği değiştirmez, dizi sırası değiştirir. Yol gösterimi JSON Pointer kaçışları kullanır; / işareti ~1 olarak gösterilir."
+      },
+      "issues": [
+        "Bu çıktı doğrudan uygulanabilir JSON Patch değildir. Dizi elemanları konumlarına göre karşılaştırılır; taşınan eleman ayrı değişiklikler üretebilir.",
+        "Her giriş 100.000 karakterle sınırlıdır; yinelenen anahtar ve hassasiyet kaybı yaratacak sayılar reddedilir. En fazla 1.000 fark gösterilir; fazlası hata oluşturur."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste the original JSON into the first field and the comparison document into the second.",
+        "Press Apply and read added, removed, and changed records alongside their paths.",
+        "Check the before and after values, then copy the difference list; compare again after editing either source."
+      ],
+      "example": {
+        "input": "{\"x\":1}\n→\n{\"x\":2}",
+        "output": "[\n  {\n    \"path\": \"/x\",\n    \"kind\": \"changed\",\n    \"before\": 1,\n    \"after\": 2\n  }\n]",
+        "explanation": "The example changes /x from 1 to 2. Object key order does not affect equality, while array order does. Paths use JSON Pointer escaping, so a slash inside a key is represented as ~1."
+      },
+      "issues": [
+        "This output is not directly executable JSON Patch. Array elements are compared by position; moving an item can therefore produce several changes.",
+        "Each input is limited to 100,000 characters. Duplicate keys and precision-losing numbers are rejected. At most 1,000 differences are allowed; larger comparisons cause an error."
+      ]
+    }
+  },
+  "regex-tester": {
+    "tr": {
+      "steps": [
+        "Deseni eğik çizgi ayraçları olmadan desen alanına yaz; bayrakları ayrı alana gir.",
+        "Denenecek metni yapıştır ve Uygula düğmesine bas; tüm eşleşmeler için g bayrağını kullan.",
+        "JSON çıktısındaki index, text ve groups alanlarını inceleyip sonucu kopyala."
+      ],
+      "example": {
+        "input": "pattern: (a)(b)?; flags: g; text: a ab",
+        "output": "[\n  {\n    \"index\": 0,\n    \"text\": \"a\",\n    \"groups\": [\n      \"a\",\n      null\n    ],\n    \"named\": null\n  },\n  {\n    \"index\": 2,\n    \"text\": \"ab\",\n    \"groups\": [\n      \"a\",\n      \"b\"\n    ],\n    \"named\": null\n  }\n]",
+        "explanation": "Örnek isteğe bağlı b grubunun ilk eşleşmede null, ikincide b olmasını gösterir. Çıktı burada daraltılmıştır. index sıfırdan başlayan UTF-16 konumudur; emoji her zaman tek konum sayılmaz."
+      },
+      "issues": [
+        "JavaScript RegExp sözdizimi kullanılır; başka dillerdeki desenler aynı çalışmayabilir. Yinelenen bayraklar ve birlikte u/v seçimi hata verir.",
+        "İşlem yaklaşık bir saniyede zaman aşımına uğrayabilir. Desen 1.000 karakter, metin 100.000 karakter ve eşleşme sayısı 1.000 ile sınırlıdır; aşırı geri izlemeli deseni sadeleştir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter the pattern without slash delimiters and put flags in their separate field.",
+        "Paste the test text and press Apply; use the g flag when you want all matches.",
+        "Inspect index, text, and groups in the JSON output, then copy the result."
+      ],
+      "example": {
+        "input": "pattern: (a)(b)?; flags: g; text: a ab",
+        "output": "[\n  {\n    \"index\": 0,\n    \"text\": \"a\",\n    \"groups\": [\n      \"a\",\n      null\n    ],\n    \"named\": null\n  },\n  {\n    \"index\": 2,\n    \"text\": \"ab\",\n    \"groups\": [\n      \"a\",\n      \"b\"\n    ],\n    \"named\": null\n  }\n]",
+        "explanation": "The example shows the optional b capture as null in the first match and b in the second. Output is compacted here. index is a zero-based UTF-16 position, so an emoji does not always occupy one position."
+      },
+      "issues": [
+        "JavaScript RegExp syntax is used; patterns from other languages may behave differently. Duplicate flags and selecting both u and v cause errors.",
+        "Execution can time out after approximately one second. Patterns are limited to 1,000 characters, text to 100,000, and matches to 1,000; simplify patterns with excessive backtracking."
+      ]
+    }
+  },
+  "html-to-markdown": {
+    "tr": {
+      "steps": [
+        "Dönüştürülecek HTML parçasını alana yapıştır; tam tarayıcı görünümünü değil kaynak etiketlerini kullan.",
+        "Uygula düğmesine bas ve başlık, paragraf ve bağlantıların Markdown gösterimini kontrol et.",
+        "Sonucu kopyala; yayınlayacağın Markdown ortamında biçimin beklendiği gibi göründüğünü denetle."
+      ],
+      "example": {
+        "input": "<h1>Hello</h1><p>World</p>",
+        "output": "# Hello\n\nWorld",
+        "explanation": "Örnek h1 etiketini # başlığa, paragrafı ayrı bir metin bloğuna dönüştürür. Araç güvenli bir HTML alt kümesini işler; CSS görünümünü ve sayfanın etkileşimlerini Markdown içine taşımaz."
+      },
+      "issues": [
+        "Script, iframe ve benzeri etkin öğeler kaldırılır. Resimlerin kendisi taşınmaz; varsa alternatif metni kullanılır. Bu nedenle dönüşüm kayıpsız bir sayfa arşivi değildir.",
+        "Girdi 100.000 karakterle sınırlıdır. Karmaşık tablo, özel HTML ve göreli bağlantılar beklenen biçimde korunmayabilir; özellikle bağlantı hedeflerini sonuçta kontrol et."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste the HTML fragment as source tags rather than its rendered browser appearance.",
+        "Press Apply and inspect the Markdown representation of headings, paragraphs, and links.",
+        "Copy the result and check its formatting in the Markdown environment where you intend to publish it."
+      ],
+      "example": {
+        "input": "<h1>Hello</h1><p>World</p>",
+        "output": "# Hello\n\nWorld",
+        "explanation": "The example turns h1 into a # heading and the paragraph into a separate text block. A safe subset of HTML is processed; CSS appearance and page interactions are not transferred into Markdown."
+      },
+      "issues": [
+        "Scripts, iframes, and similar active elements are removed. Images are represented by their alternative text when available, so conversion is not a lossless page archive.",
+        "Input is limited to 100,000 characters. Complex tables, custom HTML, and relative links may not survive as expected; check link destinations in the result."
+      ]
+    }
+  },
+  "markdown-preview": {
+    "tr": {
+      "steps": [
+        "Markdown kaynağını alana yapıştır; başlık, liste ve kod bloklarını kendi sözdizimleriyle yaz.",
+        "Uygula düğmesine bas; hem görsel önizlemeyi hem üretilen temiz HTML çıktısını incele.",
+        "Gerekirse HTML sonucunu kopyala; Markdown değişince önizlemeyi yeniden oluştur."
+      ],
+      "example": {
+        "input": "# Hello\n\nWorld",
+        "output": "<h1>Hello</h1>\n<p>World</p>\n",
+        "explanation": "Örnekte başlık ve paragraf HTML öğelerine dönüşür. Önizleme kontrollü bir çerçevede gösterilir; sonuç tam bir site sayfası veya tema değildir. Araç biçimlendirme denemek için kullanılır."
+      },
+      "issues": [
+        "Uzak resimler yüklenmez; alternatif metin gösterilebilir. Bağlantı hedefleri ve etkin içerik önizleme çıktısında kaldırılır; bu görünüm kaynak sayfanın tüm davranışlarını taklit etmez.",
+        "100.000 karakter üzerindeki girdi reddedilir ve uzun işlem zaman aşımına uğrayabilir. Önizlemede çalışmayan bir etiketin başka yayın ortamında da engelleneceğini varsayma."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste Markdown source, writing headings, lists, and code blocks with their Markdown syntax.",
+        "Press Apply and inspect both the visual preview and the generated sanitized HTML.",
+        "Copy the HTML output if needed; regenerate the preview whenever you change the Markdown."
+      ],
+      "example": {
+        "input": "# Hello\n\nWorld",
+        "output": "<h1>Hello</h1>\n<p>World</p>\n",
+        "explanation": "The example becomes heading and paragraph elements. The preview is displayed in a restricted frame; it is not a complete themed website. Use it to inspect formatting rather than to reproduce an entire site."
+      },
+      "issues": [
+        "Remote images are not loaded; alternative text may appear instead. Link destinations and active content are removed from the preview output, so it does not imitate all source-page behavior.",
+        "Input above 100,000 characters is rejected and long processing can time out. Do not assume an element blocked here will also be blocked in another publishing environment."
+      ]
+    }
+  },
+  "ipv4-subnet-calculator": {
+    "tr": {
+      "steps": [
+        "IPv4 adresini ve /24 gibi ağ önekini tek alana yaz.",
+        "Hesapla düğmesine bas; ağ adresi, maske, yayın adresi ve ilk/son konak alanlarını oku.",
+        "Adres ve kuramsal konak sayılarını kontrol edip sonucu kopyala; cihaz yapılandırmana uygulamadan önce ağ tasarımınla karşılaştır."
+      ],
+      "example": {
+        "input": "192.168.1.42/24",
+        "output": "192.168.1.0/24; 255.255.255.0; 192.168.1.255; 192.168.1.1–192.168.1.254; 256; 254",
+        "explanation": "Örnekte /24 toplam 256 adres, geleneksel hesapla 254 konak verir. Çıktı burada alan sırasıyla özetlenmiştir; araç her alanı çevrilmiş etiketiyle ayrı satırda gösterir."
+      },
+      "issues": [
+        "/31 ve /32 özel ele alınır: yayın adresi gösterilmez, iki veya bir adres konak olarak sayılır. Kuramsal sayı, gerçek ağdaki boş IP sayısı değildir.",
+        "IPv6, geçersiz oktetler ve başında gereksiz sıfır olan 192.168.001.1 gibi biçimler kabul edilmez. Önek 0–32 arasında olmalı; bağlantı testi yapılmaz."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter the IPv4 address and its prefix, such as /24, in the same field.",
+        "Press Calculate and read the network, mask, broadcast, and first/last host fields.",
+        "Check address and theoretical host counts, then copy the result; compare it with your network design before configuring devices."
+      ],
+      "example": {
+        "input": "192.168.1.42/24",
+        "output": "192.168.1.0/24; 255.255.255.0; 192.168.1.255; 192.168.1.1–192.168.1.254; 256; 254",
+        "explanation": "A /24 in this example contains 256 addresses and conventionally 254 hosts. Output is summarized here in field order; the tool displays each field on its own line with a translated label."
+      },
+      "issues": [
+        "/31 and /32 are special cases: no broadcast is shown, and two or one addresses count as hosts. Theoretical counts do not measure available addresses on a real network.",
+        "IPv6, invalid octets, and forms with leading zeroes such as 192.168.001.1 are rejected. Prefixes must be 0–32; no connectivity test is performed."
+      ]
+    }
+  },
+  "ipv6-compress-expand": {
+    "tr": {
+      "steps": [
+        "IPv6 adresini alana yapıştır; URL köşeli parantezlerini veya arabirim bölge kimliğini ekleme.",
+        "Hesapla düğmesine bas ve genişletilmiş sekiz gruplu adresle sıkıştırılmış biçimi karşılaştır.",
+        "İhtiyacın olan satırı kopyala; iki gösterimin aynı sayısal adresi temsil ettiğini dikkate al."
+      ],
+      "example": {
+        "input": "2001:0db8:0000:0000:0000:0000:0000:0001",
+        "output": "2001:0db8:0000:0000:0000:0000:0000:0001\n2001:db8::1",
+        "explanation": "Örnekte sıfır grupları :: ile kısaltılır ve gereksiz baştaki sıfırlar kaldırılır. Çıktı burada etiketsiz gösterilmiştir; araç iki satırı genişletilmiş ve sıkıştırılmış olarak adlandırır."
+      },
+      "issues": [
+        "Bir adreste yalnız bir :: bulunabilir. Sıkıştırma en uzun sıfır dizisini seçer; eşit uzunlukta ilkini kullanır ve tek sıfır grubunu :: yapmaz.",
+        "%eth0 gibi bölge kimlikleri, /64 öneki ve [adres] biçimi kabul edilmez. İşlem biçim dönüşümüdür; adresin atanmış, erişilebilir veya yönlendirilebilir olduğunu kanıtlamaz."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste the IPv6 address without URL brackets or an interface zone identifier.",
+        "Press Calculate and compare the expanded eight-group address with its compressed form.",
+        "Copy the line you need, remembering that both representations identify the same numeric address."
+      ],
+      "example": {
+        "input": "2001:0db8:0000:0000:0000:0000:0000:0001",
+        "output": "2001:0db8:0000:0000:0000:0000:0000:0001\n2001:db8::1",
+        "explanation": "The example replaces zero groups with :: and removes unnecessary leading zeroes. Output is shown without labels here; the tool labels the two lines as expanded and compressed."
+      },
+      "issues": [
+        "Only one :: may occur in an address. Compression selects the longest zero run, choosing the first on ties; a single zero group is not replaced with ::.",
+        "Zone identifiers such as %eth0, prefixes such as /64, and [address] notation are rejected. Formatting does not establish that the address is assigned, reachable, or routable."
+      ]
+    }
+  },
+  "ip-in-cidr": {
+    "tr": {
+      "steps": [
+        "Kontrol edilecek tek IP adresini ilk alana, CIDR aralığını ikinci alana yaz.",
+        "Hesapla düğmesine bas; normalize edilmiş ağ adresini ve içinde/dışında sonucunu oku.",
+        "Sonucu kopyala; erişim kuralını yorumlarken bunun yalnız sayısal aralık üyeliği olduğunu dikkate al."
+      ],
+      "example": {
+        "input": "192.168.1.42; 192.168.1.0/24",
+        "output": "192.168.1.0/24\nInside / Aralık içinde",
+        "explanation": "Örnekte 192.168.1.42, 192.168.1.0/24 aralığına dahildir. Son satır sayfanın dilinde gösterilir. IPv4 veya IPv6 kullanılabilir; iki giriş aynı adres ailesinde olmalıdır."
+      },
+      "issues": [
+        "IPv4 adresiyle IPv6 aralığını karşılaştırma; IPv4 eşlemeli IPv6 yazımı da IPv6 ailesindedir. Yanlış önek veya geçersiz adres hata verir.",
+        "Ağ ve yayın adresleri de sayısal aralığın parçasıdır. İçinde sonucu kullanılabilir konak, izin verilmiş bağlantı veya çalışan yönlendirme anlamına gelmez; araç ağa istek göndermez."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter the single IP to check in the first field and the CIDR range in the second.",
+        "Press Calculate and read the normalized network followed by the inside/outside result.",
+        "Copy the result, treating it as numeric range membership when interpreting an access rule."
+      ],
+      "example": {
+        "input": "192.168.1.42; 192.168.1.0/24",
+        "output": "192.168.1.0/24\nInside / Aralık içinde",
+        "explanation": "The example places 192.168.1.42 inside 192.168.1.0/24. The final line is displayed in the page language. Both IPv4 and IPv6 are supported, but the two inputs must belong to the same address family."
+      },
+      "issues": [
+        "Do not compare an IPv4 address with an IPv6 range; IPv4-mapped IPv6 notation still belongs to the IPv6 family. Invalid prefixes or addresses cause errors.",
+        "Network and broadcast addresses are included in numeric membership. Inside does not mean usable host, authorized connection, or working routing; the tool sends no network request."
+      ]
+    }
+  },
+  "file-sha256-checker": {
+    "tr": {
+      "steps": [
+        "Kontrol edeceğin dosyayı seç; dosya içeriği tarayıcı içinde okunur ve boyut sınırı 50 MiB’dir.",
+        "Varsa güvenilir kaynaktan aldığın 64 onaltılık karakterli beklenen SHA-256 değerini karşılaştırma alanına yapıştır.",
+        "Hesapla düğmesine bas; özeti ve eşleşti/eşleşmedi bildirimini inceleyip gerektiğinde kopyala."
+      ],
+      "example": {
+        "input": "file bytes: abc (UTF-8, no newline)",
+        "output": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "explanation": "Sonunda satır sonu olmayan üç abc baytını içeren dosya bu özeti verir. Dosya adı özetin parçası değildir; dosyayı yeniden adlandırmak aynı içeriğin sonucunu değiştirmez."
+      },
+      "issues": [
+        "Beklenen değer alanına dosya adını, sha256: önekini veya tüm sağlama toplamı satırını değil yalnız 64 basamağı yaz. Büyük/küçük onaltılık harf kabul edilir.",
+        "Eşleşme dosyanın verilen özetle aynı olduğunu gösterir; özetin güvenilir kaynaktan geldiğini kanıtlamaz. Satır sonu veya tek bayt değişikliği bile eşleşmeyi bozar."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Select the file to check; its bytes are read inside the browser and the size limit is 50 MiB.",
+        "If available, paste the 64-character expected SHA-256 digest obtained from a trusted source into the comparison field.",
+        "Press Calculate, inspect the digest and match/mismatch feedback, then copy the digest if needed."
+      ],
+      "example": {
+        "input": "file bytes: abc (UTF-8, no newline)",
+        "output": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "explanation": "A file containing exactly the three UTF-8 bytes abc with no newline produces this digest. The filename is not hashed; renaming a file without changing its contents does not change the result."
+      },
+      "issues": [
+        "Enter only the 64 hexadecimal digits, rather than a filename, sha256: prefix, or complete checksum-list line. Uppercase and lowercase hexadecimal letters are accepted.",
+        "A match establishes agreement with the supplied digest, not the trustworthiness of its source. A changed newline or even one changed byte breaks the match."
+      ]
+    }
+  },
+  "text-binary-converter": {
+    "tr": {
+      "steps": [
+        "Metinden ikiliye veya ikiliden metne yönünü seç; giriş alanına ilgili biçimde içerik yapıştır.",
+        "Dönüştür düğmesine bas; kodlamada her grubun sekiz basamaklı bir UTF-8 baytı olduğuna dikkat et.",
+        "Çıktıyı kopyala; ters dönüşümde bayt grupları arasındaki boşlukları koru."
+      ],
+      "example": {
+        "input": "A",
+        "output": "01000001",
+        "explanation": "A harfi tek UTF-8 baytı olduğu için bir grup üretir. Türkçe harfler ve emoji birden çok bayt üretir; bu araç Unicode kod noktasının düz ikili gösterimini değil UTF-8 baytlarını kullanır."
+      },
+      "issues": [
+        "Çözmede yalnız boşlukla ayrılmış tam sekiz 0/1 basamaklı gruplar kabul edilir. Bitişik uzun bit dizisi veya 0b öneki kullanma.",
+        "Geçersiz UTF-8 reddedilir, bozuk karakterle değiştirilmez. Metin sınırı 5.000 UTF-16 birimi; ikili giriş sınırı 135.000 karakter ve 15.000 bayttır. Boş giriş kabul edilmez."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Select text-to-binary or binary-to-text and paste input in the corresponding format.",
+        "Press Convert; when encoding, each eight-digit group represents one UTF-8 byte.",
+        "Copy the output, keeping whitespace between byte groups when decoding in the reverse direction."
+      ],
+      "example": {
+        "input": "A",
+        "output": "01000001",
+        "explanation": "A occupies one UTF-8 byte and therefore produces one group. Accented letters and emoji can produce several bytes; this tool represents UTF-8 bytes rather than writing a Unicode code point directly in binary."
+      },
+      "issues": [
+        "Decoding accepts only whitespace-separated groups of exactly eight 0/1 digits. Do not use a continuous long bit string or a 0b prefix.",
+        "Invalid UTF-8 is rejected rather than replaced. Text is limited to 5,000 UTF-16 units; binary input to 135,000 characters and 15,000 bytes. Empty input is rejected."
+      ]
+    }
+  }
+}

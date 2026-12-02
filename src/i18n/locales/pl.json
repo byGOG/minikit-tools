@@ -143,7 +143,7 @@
   "conversionReady": "Konwersja zakończona. Wynik gotowy.",
   "devInputHint": "Wklej tekst do konwersji tutaj",
   "passwordTitle": "Generator losowych haseł",
-  "passwordDesc": "Wygeneruj hasło na swoim urządzeniu, korzystając z Web Crypto. Z każdej wybranej grupy uwzględniona jest co najmniej jedna postać. Hasła nie są przechowywane.",
+  "passwordDesc": "Wygeneruj hasło na swoim urządzeniu, korzystając z Web Crypto. Z każdej wybranej grupy uwzględniona jest co najmniej jeden znak. Hasła nie są przechowywane.",
   "passwordLength": "Długość hasła (8–128)",
   "passwordUpper": "Wielkie litery (A–Z)",
   "passwordLower": "Małe litery (a–z)",

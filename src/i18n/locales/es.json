@@ -143,7 +143,7 @@
   "conversionReady": "Conversión completada. Resultado listo.",
   "devInputHint": "Pega el texto para convertirlo aquí",
   "passwordTitle": "Generador de contraseñas aleatorias",
-  "passwordDesc": "Genera una contraseña en tu dispositivo usando Web Crypto. Se incluye al menos un personaje de cada grupo seleccionado. Las contraseñas no se almacenan.",
+  "passwordDesc": "Genera una contraseña en tu dispositivo usando Web Crypto. Se incluye al menos un carácter de cada grupo seleccionado. Las contraseñas no se almacenan.",
   "passwordLength": "Longitud de la contraseña (8–128)",
   "passwordUpper": "Letras mayúsculas (A–Z)",
   "passwordLower": "Letras minúsculas (a–z)",

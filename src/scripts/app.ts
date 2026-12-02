@@ -109,7 +109,7 @@ function updateColorFromHex() {
   const field = $<HTMLInputElement>('#color-hex'); const rgb = hexToRgb(field.value);
   if (!rgb) { field.classList.add('invalid'); $('#color-feedback').textContent = field.value ? t('invalidColor') : ''; $('#color-feedback').classList.toggle('error', !!field.value); return; }
   field.classList.remove('invalid'); $('#color-feedback').textContent = ''; $('#color-feedback').classList.remove('error');
-  const canonical = `#${field.value.replace(/^#/, '').toUpperCase()}`; const normalized = `#${field.value.replace(/^#/, '')}`;
+  const canonical = `#${field.value.replace(/^#/, '').toUpperCase()}`; const normalized = '#' + [rgb.r, rgb.g, rgb.b].map(value => value.toString(16).padStart(2, '0')).join('');
   $<HTMLInputElement>('#color-picker').value = normalized; $('#swatch').style.background = normalized;
   $('#swatch-label').textContent = canonical; $('#rgb-value').textContent = `${rgb.r}, ${rgb.g}, ${rgb.b}`; $('#hsl-value').textContent = rgbToHsl(rgb);
 }

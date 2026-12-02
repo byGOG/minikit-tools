@@ -1,0 +1,1056 @@
+{
+  "image-converter": {
+    "tr": {
+      "steps": [
+        "PNG, JPEG veya WebP görselini seçin; dosya adı ve boyutunu kontrol edin.",
+        "Çıktı biçimini seçin; JPEG veya WebP için kalite kaydırıcısını ihtiyacınıza göre ayarlayın.",
+        "Dönüştür ve indir düğmesine basın; indirilen dosyanın uzantısını ve görüntüsünü kontrol edin."
+      ],
+      "example": {
+        "input": "800 × 600 opak PNG; çıktı JPEG",
+        "output": "800 × 600 JPEG dosyası",
+        "explanation": "Biçim dönüşümü piksel ölçülerini değiştirmez. Dosya boyutu içerik ve kaliteye bağlıdır; önceden belirli bir küçülme oranı beklemeyin."
+      },
+      "issues": [
+        "JPEG şeffaflık saklamaz; saydam görsellerde PNG veya WebP seçin ve arka planı kontrol edin.",
+        "Kaliteyi düşürmek çözünürlüğü değiştirmez; PNG çıktısında kalite kaydırıcısı kayıplı sıkıştırma sağlamaz."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Choose a PNG, JPEG or WebP image and check the selected filename and size.",
+        "Select the output format; adjust quality when exporting JPEG or WebP.",
+        "Press convert and download, then inspect the downloaded extension and image."
+      ],
+      "example": {
+        "input": "800 × 600 opaque PNG; JPEG output",
+        "output": "800 × 600 JPEG file",
+        "explanation": "Format conversion preserves the pixel dimensions. File size depends on image content and quality, so a specific percentage reduction is not guaranteed."
+      },
+      "issues": [
+        "JPEG cannot retain transparency; use PNG or WebP for transparent images and inspect the background.",
+        "Lower quality does not resize the image; the quality slider does not provide lossy compression for PNG output."
+      ]
+    }
+  },
+  "color-converter": {
+    "tr": {
+      "steps": [
+        "Renk seçiciden bir renk belirleyin veya altı haneli HEX değerini girin.",
+        "Renk örneğiyle birlikte RGB ve HSL karşılıklarını okuyun.",
+        "İhtiyacınız olan gösterimin yanındaki kopyalama düğmesini kullanın; hedef alanın beklediği biçimi kontrol edin."
+      ],
+      "example": {
+        "input": "#FF0000",
+        "output": "RGB: 255, 0, 0; HSL: 0, 100%, 50%",
+        "explanation": "Kırmızı kanal tam, diğerleri sıfırdır; HSL gösteriminde ton sıfır derece, doygunluk yüzde yüzdür. HSL satırındaki ilk sayı ton açısını ifade eder; yüzde işareti diğer iki bileşene aittir."
+      },
+      "issues": [
+        "Üç haneli #F00 kabul edilir; ancak kopyaladığınız gösterimi hedef sistemin beklediği uzunluk ve sözdizimiyle karşılaştırın.",
+        "RGB ve HSL kopyalama düğmeleri CSS işlevi sözdizimini ekler; yalnız kanal sayıları gereken hedefte yapıştırdığınız biçimi kontrol edin."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Pick a color or enter its six-digit HEX value in the text field.",
+        "Read the RGB and HSL equivalents alongside the color swatch.",
+        "Use the copy button for the representation you need and check the destination format."
+      ],
+      "example": {
+        "input": "#FF0000",
+        "output": "RGB: 255, 0, 0; HSL: 0, 100%, 50%",
+        "explanation": "The red channel is full while green and blue are zero; HSL expresses this as zero-degree hue and full saturation."
+      },
+      "issues": [
+        "Three-digit #F00 is accepted; check that the copied representation matches the length and syntax expected by the destination.",
+        "RGB and HSL copy buttons include CSS function syntax; check the pasted representation if your destination expects channel numbers alone."
+      ]
+    }
+  },
+  "image-resizer": {
+    "tr": {
+      "steps": [
+        "Görseli yükleyin ve başlangıçtaki piksel ölçülerini kontrol edin.",
+        "En boy oranını koruyarak genişlik veya yüksekliği değiştirin; bağımsız ölçüler için oran kilidini kaldırın.",
+        "Önizleme ve sonuç ölçülerini inceleyip PNG dosyasını indirin."
+      ],
+      "example": {
+        "input": "1200 × 800 görsel; oran kilitli; genişlik 600",
+        "output": "600 × 400 PNG",
+        "explanation": "Diğer boyut kaynak oranıyla hesaplanır. Bu örnekte iki boyut da yarıya iner; büyütme kayıp ayrıntıyı geri getirmez. PNG çıktısının dosya boyutu piksel sayısına ek olarak görseldeki ayrıntı ve renk çeşitliliğine bağlıdır."
+      },
+      "issues": [
+        "Kilidi kapatıp uyumsuz genişlik ve yükseklik girmek görseli esnetir.",
+        "Baskıdaki santimetre değerlerini piksel alanına yazmayın; araç fiziksel baskı boyutu veya DPI ayarlamaz."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Upload an image and check its original pixel dimensions.",
+        "Change width or height with aspect ratio locked; unlock it only when you need independent dimensions.",
+        "Inspect the preview and resulting dimensions, then download the PNG."
+      ],
+      "example": {
+        "input": "1200 × 800 image; ratio locked; width 600",
+        "output": "600 × 400 PNG",
+        "explanation": "The other dimension follows the source ratio. Both dimensions halve in this example; enlarging a small image cannot restore missing detail."
+      },
+      "issues": [
+        "Entering unrelated width and height values with the lock off stretches the image.",
+        "Do not enter print measurements in centimetres into pixel fields; this tool does not set physical print size or DPI."
+      ]
+    }
+  },
+  "image-cropper": {
+    "tr": {
+      "steps": [
+        "Görseli yükleyin; kesilecek bölgenin sol üst köşesi için X ve Y girin.",
+        "Kesim genişliği ve yüksekliğini belirleyin veya ortalanmış kare seçeneğini kullanın.",
+        "Önizlemeyi inceleyin; istenen içerik görünüyorsa PNG olarak indirin."
+      ],
+      "example": {
+        "input": "1200 × 800 görsel; X=200, Y=100, genişlik=600, yükseklik=400",
+        "output": "600 × 400 PNG",
+        "explanation": "Kesim kaynakta (200,100) noktasından başlar; sağ sınırı 800, alt sınırı 500 olur. Koordinatlar piksel cinsindendir. İstenen bölgenin kaynak içindeki konumunu belirlerken önizlemenin ekrandaki ölçeğini kaynak piksel ölçüsüyle karıştırmayın."
+      },
+      "issues": [
+        "X + genişlik ve Y + yükseklik kaynak sınırını aşarsa kesim yapılamaz.",
+        "Ortalanmış kare yüz veya nesne algılamaz; özne merkezde değilse X ve Y değerlerini elle ayarlayın."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Upload the image and enter the X and Y coordinates of the crop’s top-left corner.",
+        "Set crop width and height, or use the centered-square shortcut.",
+        "Inspect the preview for the intended content and download the PNG."
+      ],
+      "example": {
+        "input": "1200 × 800 image; X=200, Y=100, width=600, height=400",
+        "output": "600 × 400 PNG",
+        "explanation": "The crop starts at source coordinate (200,100), ending at x=800 and y=500. Coordinates are measured in pixels from the top-left corner."
+      },
+      "issues": [
+        "The crop is invalid if X plus width or Y plus height exceeds the source bounds.",
+        "Centered square does not detect faces or objects; adjust X and Y manually when the subject is off-center."
+      ]
+    }
+  },
+  "image-rotator": {
+    "tr": {
+      "steps": [
+        "Görseli seçin ve önizlemenin yüklenmesini bekleyin.",
+        "0°, 90°, 180° veya 270° dönüş seçin; gerekiyorsa yatay ya da dikey aynalamayı açın.",
+        "Son yönü ve ölçüleri önizlemede kontrol edip PNG indirin."
+      ],
+      "example": {
+        "input": "1200 × 800 görsel; 90°; aynalama kapalı",
+        "output": "800 × 1200 PNG",
+        "explanation": "Çeyrek tur genişlik ve yüksekliği yer değiştirir. Bu işlem kesme veya yeniden boyutlandırma değildir; içerik döndürülür. Özellikle dikey fotoğraflarda indirme öncesi görünen genişlik ve yükseklik değerlerini hedef alanın gereksinimleriyle karşılaştırın."
+      },
+      "issues": [
+        "Yatay aynalama ile 180° döndürme aynı sonucu vermez; yazıların yönünü kontrol edin.",
+        "Birden fazla dönüş ayarını değiştirince indirmeden önce son önizlemeyi inceleyin; kaynak dosya değişmez."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Select an image and wait for the preview to load.",
+        "Choose 0°, 90°, 180° or 270° rotation and optionally enable horizontal or vertical mirroring.",
+        "Check the final orientation and dimensions in the preview, then download the PNG."
+      ],
+      "example": {
+        "input": "1200 × 800 image; 90°; mirroring off",
+        "output": "800 × 1200 PNG",
+        "explanation": "A quarter turn swaps width and height. This operation rotates the content rather than cropping it or resampling to an arbitrary size."
+      },
+      "issues": [
+        "Horizontal mirroring and a 180° rotation produce different results; inspect the direction of any text.",
+        "After changing several settings, inspect the final preview before downloading; the source file itself is unchanged."
+      ]
+    }
+  },
+  "image-watermark": {
+    "tr": {
+      "steps": [
+        "Görseli yükleyin ve filigranda görünecek metni yazın.",
+        "Boyut, saydamlık, renk ve yerleşimi seçin; ardından filigranı uygulayın.",
+        "Özellikle açık ve koyu alanlarda okunabilirliği kontrol ederek PNG indirin."
+      ],
+      "example": {
+        "input": "800 × 600 görsel; MiniKit; sağ alt; beyaz; %70 opaklık",
+        "output": "Sağ altta MiniKit yazılı 800 × 600 PNG",
+        "explanation": "Filigran görselin üzerine çizilir; tuval boyutu değişmez. Metin ölçüsü seçilen yazı boyutuna ve tarayıcının yazı tipine bağlıdır."
+      },
+      "issues": [
+        "Beyaz filigran açık arka planda kaybolabilir; koyu renk veya farklı konum seçin.",
+        "Uzun metin genişliğe sığdırılırken otomatik küçültülür ve okunması zorlaşabilir; metni kısaltın veya daha büyük görsel kullanın."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Upload an image and type the watermark text you want to display.",
+        "Set size, opacity, color and position, then apply the watermark.",
+        "Check legibility over both light and dark areas before downloading the PNG."
+      ],
+      "example": {
+        "input": "800 × 600 image; MiniKit; bottom-right; white; opacity 70%",
+        "output": "800 × 600 PNG with MiniKit at bottom-right",
+        "explanation": "The text is drawn onto the image without changing canvas dimensions. Its precise footprint depends on font size and the browser font."
+      },
+      "issues": [
+        "A white watermark can disappear against a bright background; choose a darker color or another position.",
+        "Long text is automatically reduced to fit the width and may become hard to read; shorten it or use a larger image."
+      ]
+    }
+  },
+  "image-color-palette": {
+    "tr": {
+      "steps": [
+        "Renklerini incelemek istediğiniz PNG, JPEG veya WebP görselini seçin.",
+        "Paleti çıkar düğmesine basın; bulunan renk örneklerini ve HEX listesini inceleyin.",
+        "HEX listesini kopyalayın veya metin dosyası olarak indirin."
+      ],
+      "example": {
+        "input": "Tamamen opak, tek renk #FF0000 PNG",
+        "output": "#FF0000",
+        "explanation": "Tek renkli opak örnekte yalnız bir renk bulunur. Araç en fazla altı baskın renk verir; her görsel için altı renk beklemeyin. Fotoğraftaki küçük bir vurgu rengi baskın olmadığı için sonuç listesine hiç girmeyebilir."
+      },
+      "issues": [
+        "Baskın renkler örneklenmiş ve gruplanmış piksellerden hesaplanır; tüm özgün renklerin eksiksiz listesi değildir.",
+        "Yarıdan daha saydam pikseller hesaba katılmaz; saydam bir görselin paleti boş veya beklenenden kısa olabilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Choose the PNG, JPEG or WebP image whose colors you want to inspect.",
+        "Extract the palette and inspect the swatches together with the HEX list.",
+        "Copy the HEX list or download it as a text file."
+      ],
+      "example": {
+        "input": "Fully opaque, solid #FF0000 PNG",
+        "output": "#FF0000",
+        "explanation": "A solid opaque image yields one color. The tool returns up to six dominant colors, so fewer than six is a valid result."
+      },
+      "issues": [
+        "Dominant colors come from sampled and grouped pixels; this is not an exhaustive list of every original color.",
+        "Pixels with alpha below 128 are ignored; a transparent image may produce an empty or unexpectedly short palette."
+      ]
+    }
+  },
+  "image-to-base64": {
+    "tr": {
+      "steps": [
+        "PNG, JPEG veya WebP dosyasını seçin; Base64 aracı için gösterilen dosya sınırını kontrol edin.",
+        "Dönüştür düğmesine basın ve sonuçtaki data: önekini inceleyin.",
+        "Sonucu kopyalayın veya metin olarak indirin; hedefin veri URL’si kabul ettiğini doğrulayın."
+      ],
+      "example": {
+        "input": "Geçerli bir PNG dosyası",
+        "output": "data:image/png;base64, ile başlayan metin",
+        "explanation": "Çıktı, dosyanın MIME türünü ve Base64 kodlu baytlarını içeren veri URL’sidir. Tam metin dosyanızın içeriğine bağlıdır. Çıktıyı bir img öğesinin src alanında kullanmak ile dosya yolu olarak kullanmak farklıdır."
+      },
+      "issues": [
+        "Base64 dosyayı sıkıştırmaz; metin biçimi genellikle özgün baytlardan daha büyüktür.",
+        "Hedef yalnız ham Base64 bekliyorsa data: önekini ayrıca ayırmanız gerekir; tam veri URL’sini doğrudan yapıştırmayın."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Choose a PNG, JPEG or WebP file and check the displayed Base64 file limit.",
+        "Convert it and inspect the data: prefix in the resulting text.",
+        "Copy the result or download the text, checking that the destination accepts a data URL."
+      ],
+      "example": {
+        "input": "A valid PNG file",
+        "output": "Text beginning with data:image/png;base64,",
+        "explanation": "The result is a data URL containing the MIME type and Base64-encoded file bytes. The complete string depends on your actual file content."
+      },
+      "issues": [
+        "Base64 does not compress the file; the text representation is generally larger than the original bytes.",
+        "If the destination expects raw Base64, separate the data URL prefix first instead of pasting the entire URL."
+      ]
+    }
+  },
+  "images-to-pdf": {
+    "tr": {
+      "steps": [
+        "Görselleri seçin ve listedeki oklarla PDF sayfa sırasını düzenleyin.",
+        "A4 veya özgün ölçü seçin; her görselin ayrı sayfa olacağını kontrol edin.",
+        "PDF oluştur düğmesine basın; sayfa sayısını kontrol ederek indirin."
+      ],
+      "example": {
+        "input": "İki PNG görseli; A4 sayfa boyutu",
+        "output": "2 sayfalı PDF",
+        "explanation": "Listedeki ilk görsel ilk sayfaya yerleşir. A4 seçeneği görselin oranını koruyarak kenar boşluklu sayfaya sığdırır; sayfaları birleştirip kolaj yapmaz. Dikey ve yatay görseller için A4 sayfanın yönü görselin ölçülerine göre seçilir."
+      },
+      "issues": [
+        "Özgün ölçü seçimi A4 baskı ölçüsü değildir; görselin piksel sayıları PDF sayfa ölçüsünde kullanılır.",
+        "Saydam görseller PDF görüntüleyicide beyaz zemin üzerinde görünebilir; indirdikten sonra görünümü kontrol edin."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Select your images and arrange their page order using the list arrows.",
+        "Choose A4 or original dimensions, noting that each image becomes a separate page.",
+        "Create the PDF, check its reported page count and download it."
+      ],
+      "example": {
+        "input": "Two PNG images; A4 page size",
+        "output": "A two-page PDF",
+        "explanation": "The first listed image becomes the first page. A4 preserves each image’s proportions and fits it within page margins; it does not combine images into a collage."
+      },
+      "issues": [
+        "Original dimensions do not mean A4 print dimensions; image pixel counts are used as PDF page dimensions.",
+        "Transparent images may appear over a white background in a PDF viewer; inspect the downloaded result."
+      ]
+    }
+  },
+  "merge-pdf": {
+    "tr": {
+      "steps": [
+        "Birleştirilecek PDF dosyalarını seçin ve listedeki adları kontrol edin.",
+        "Yukarı ve aşağı oklarıyla dosyaları istediğiniz okuma sırasına getirin.",
+        "Birleştir düğmesine basın; toplam sayfa sayısını inceleyerek PDF indirin."
+      ],
+      "example": {
+        "input": "Önce 2 sayfalı A.pdf, sonra 3 sayfalı B.pdf",
+        "output": "5 sayfalı PDF: A1, A2, B1, B2, B3",
+        "explanation": "Her dosyanın kendi sayfa sırası korunur. Liste sırası dosya gruplarını belirler; tek tek sayfaları değiştirmek için sayfa sıralama aracını kullanın. Sonuçta boş görünen kaynak sayfalar da korunur; araç içerik üzerinden otomatik eleme yapmaz."
+      },
+      "issues": [
+        "Parolalı, form içeren veya desteklenmeyen PDF’ler reddedilebilir; sıradan sayfa PDF’leri kullanın.",
+        "Birleştirme sıkıştırma değildir; çıktı dosyasının kaynakların toplamından küçük olacağını varsaymayın."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Select the PDF files to merge and check their names in the list.",
+        "Use the up and down arrows to arrange files in the intended reading order.",
+        "Merge the files, inspect the total page count and download the PDF."
+      ],
+      "example": {
+        "input": "A.pdf with 2 pages, followed by B.pdf with 3 pages",
+        "output": "Five-page PDF: A1, A2, B1, B2, B3",
+        "explanation": "Each source retains its internal page order. The list controls file groups; use the page reordering tool when you need to rearrange individual pages."
+      },
+      "issues": [
+        "Encrypted PDFs, PDFs containing forms and other unsupported structures may be rejected; use ordinary page PDFs.",
+        "Merging is not compression; do not assume the output file will be smaller than the combined sources."
+      ]
+    }
+  },
+  "split-pdf": {
+    "tr": {
+      "steps": [
+        "Tek bir PDF seçin ve dosyanın sayfa sayısını kontrol edin.",
+        "Çıkarılacak sayfaları 1-3,5 gibi virgülle ayrılmış aralıklarla yazın.",
+        "Sayfaları çıkarın; sonuç sayısını kontrol edip yeni PDF indirin."
+      ],
+      "example": {
+        "input": "5 sayfalı PDF; seçim 1-3,5",
+        "output": "Özgün 1, 2, 3 ve 5. sayfaları içeren 4 sayfalı PDF",
+        "explanation": "Sayfalar birden başlar; belirtilen sayfalar tek bir yeni PDF içinde toplanır. Kaynak dosyada değişiklik yapılmaz. Çıktıdaki ilk sayfanın numarası görüntüleyicide bir olabilir; sayfa içindeki basılı numara aynı kalır."
+      },
+      "issues": [
+        "0, ters aralık 3-1 ve dosyada bulunmayan sayfa numaraları geçersizdir.",
+        "Tekrarlanan sayfalar yalnız bir kez alınır; aynı sayfanın kopyalarını oluşturmak için bu aracı kullanmayın."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Choose one PDF and check how many pages it contains.",
+        "Enter pages to extract as comma-separated ranges such as 1-3,5.",
+        "Extract the selection, check the resulting page count and download the new PDF."
+      ],
+      "example": {
+        "input": "Five-page PDF; selection 1-3,5",
+        "output": "Four-page PDF containing original pages 1, 2, 3 and 5",
+        "explanation": "Page numbering starts at one. The selection is collected into a single new PDF, while the source file remains unchanged."
+      },
+      "issues": [
+        "Page 0, descending ranges such as 3-1 and page numbers outside the document are invalid.",
+        "Repeated page numbers are included only once; this tool is not intended to duplicate a selected page."
+      ]
+    }
+  },
+  "image-brightness-contrast": {
+    "tr": {
+      "steps": [
+        "Görseli yükleyin; parlaklık ve kontrastın sıfır değerinde olduğunu kontrol edin.",
+        "Parlaklığı ve kontrastı -100 ile 100 arasında ayarlayıp efekti uygulayın.",
+        "Açık alanlardaki ayrıntıları ve gölgeleri inceleyerek PNG indirin."
+      ],
+      "example": {
+        "input": "Opak RGB(100,100,100) piksel; parlaklık 20, kontrast 0",
+        "output": "RGB(151,151,151); alfa değişmez",
+        "explanation": "Parlaklık 20 her renk kanalına 51 ekler. Bu örnek piksel hesabıdır; gerçek fotoğrafın her bölgesinde aynı görünür fark oluşmaz. Saydam alanların alfa değerleri korunur; bu ayarlar arka plan rengi eklemek için kullanılmaz."
+      },
+      "issues": [
+        "Aşırı ayarlarda kanallar 0 veya 255 sınırına dayanır; kaybolan ayrıntı çıktıda geri getirilemez.",
+        "Bu araç pozlama veya renk profili düzeltmesi değildir; görüntüyü indirip hedef ortamda da kontrol edin."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Upload an image and start with brightness and contrast set to zero.",
+        "Set brightness and contrast between -100 and 100, then apply the effect.",
+        "Inspect highlight detail and shadows before downloading the PNG."
+      ],
+      "example": {
+        "input": "Opaque RGB(100,100,100) pixel; brightness 20, contrast 0",
+        "output": "RGB(151,151,151); alpha unchanged",
+        "explanation": "Brightness 20 adds 51 to each color channel. This is a pixel calculation; a real photograph will not look equally different in every region."
+      },
+      "issues": [
+        "Extreme adjustments clamp channels to 0 or 255; detail lost in the exported result cannot be recovered from it.",
+        "This is not exposure or color-profile correction; inspect the downloaded image in its intended environment too."
+      ]
+    }
+  },
+  "image-grayscale": {
+    "tr": {
+      "steps": [
+        "Renkli PNG, JPEG veya WebP görselini yükleyin.",
+        "Gri ton efektini uygulayın ve önizlemenin hazır olmasını bekleyin.",
+        "Öznenin arka plandan ayrıldığını kontrol ederek PNG indirin."
+      ],
+      "example": {
+        "input": "Opak kırmızı RGB(255,0,0) piksel",
+        "output": "RGB(54,54,54); alfa 255",
+        "explanation": "Gri değer renk kanallarının ağırlıklı toplamıyla hesaplanır. Renk kanalları eşitlenir; görsel ölçüleri ve piksel saydamlığı korunur. Örnekteki 54 değeri kırmızı kanalın ağırlığından gelir; üç kanalın basit aritmetik ortalaması kullanılmaz. Saydam alanlar ayrıca beyaza boyanmaz."
+      },
+      "issues": [
+        "Gri tonlu çıktı yalnız siyah ve beyazdan oluşmaz; ara parlaklık değerleri korunur.",
+        "Benzer parlaklıktaki farklı renkler gri tonda birleşebilir; renklerle taşınan bilgiyi ayrıca kontrol edin."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Upload the color PNG, JPEG or WebP image you want to convert.",
+        "Apply the grayscale effect and wait for the preview.",
+        "Check that the subject remains distinguishable from the background and download the PNG."
+      ],
+      "example": {
+        "input": "An opaque red RGB(255,0,0) pixel",
+        "output": "RGB(54,54,54); alpha 255",
+        "explanation": "The gray value is a weighted sum of the color channels. All three channels become equal while image dimensions and pixel transparency are preserved."
+      },
+      "issues": [
+        "Grayscale output is not limited to pure black and white; intermediate brightness levels remain.",
+        "Different colors with similar brightness can merge in grayscale; check any information originally conveyed by color."
+      ]
+    }
+  },
+  "round-profile-image": {
+    "tr": {
+      "steps": [
+        "Portreyi veya profil görselini yükleyin; öznenin merkezde olmasını sağlayın.",
+        "128, 256, 512 veya 1024 piksel çıktı boyutunu seçin ve uygulayın.",
+        "Dairesel kesimin yüzü kırpmadığını kontrol ederek PNG indirin."
+      ],
+      "example": {
+        "input": "1200 × 800 görsel; çıktı 256",
+        "output": "256 × 256 PNG; daire dışı saydam",
+        "explanation": "Önce merkezdeki 800 × 800 kare alınır, sonra seçilen boyuta ve dairesel maskeye dönüştürülür. Yüz algılama yapılmaz. Çıktı kare dosyadır; dairesel görünüm dairenin dışındaki piksellerin saydam bırakılmasıyla elde edilir."
+      },
+      "issues": [
+        "Merkez dışındaki bir yüz kesilebilir; önce kırpma aracıyla özneyi ortalayın.",
+        "Köşelerin beyaz görünmesi her zaman beyaz piksel olduğu anlamına gelmez; önizleme zemini saydamlığı örtebilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Upload a portrait or profile image with the subject near the center.",
+        "Choose an output size of 128, 256, 512 or 1024 pixels and apply.",
+        "Check that the circular crop retains the face, then download the PNG."
+      ],
+      "example": {
+        "input": "1200 × 800 image; output size 256",
+        "output": "256 × 256 PNG with transparency outside the circle",
+        "explanation": "The centered 800 × 800 square is cropped first, then resized and masked to a circle. The tool does not detect faces."
+      },
+      "issues": [
+        "An off-center face may be cut off; center the subject first with the crop tool.",
+        "White-looking corners do not necessarily contain white pixels; a preview background can conceal transparency."
+      ]
+    }
+  },
+  "color-contrast-checker": {
+    "tr": {
+      "steps": [
+        "Metin için ön plan rengini ve arka plan rengini seçin.",
+        "Hesaplama düğmesine basarak kontrast oranını ve AA/AAA sonuçlarını okuyun.",
+        "Normal ve büyük metin sonuçlarını ayrı değerlendirin; gerekirse rengi değiştirip yeniden hesaplayın."
+      ],
+      "example": {
+        "input": "Ön plan #000000; arka plan #FFFFFF",
+        "output": "21.00:1; normal ve büyük metinde AA/AAA geçer",
+        "explanation": "Siyah ve beyaz bu hesaplamadaki en yüksek oranı verir. Sonuç yalnız seçilen iki düz renk arasındaki parlaklık farkını değerlendirir."
+      },
+      "issues": [
+        "Büyük metin eşiğini küçük gövde yazısına uygulamayın; normal metin için ayrı sonucu okuyun.",
+        "Fotoğraf, gradyan ve saydam katmanlarda tek renk çifti tüm metin alanını temsil etmeyebilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Choose the text foreground color and its background color.",
+        "Run the calculation and read the contrast ratio and AA/AAA results.",
+        "Evaluate normal and large text separately; change a color and calculate again if needed."
+      ],
+      "example": {
+        "input": "Foreground #000000; background #FFFFFF",
+        "output": "21.00:1; AA and AAA pass for normal and large text",
+        "explanation": "Black and white produce the maximum ratio in this calculation. The result evaluates luminance contrast between these two solid colors only."
+      },
+      "issues": [
+        "Do not apply the large-text threshold to small body text; read the separate normal-text result.",
+        "One color pair may not represent the entire text area over photos, gradients or transparent layers."
+      ]
+    }
+  },
+  "flip-image": {
+    "tr": {
+      "steps": [
+        "Görseli yükleyip önizlemenin hazır olmasını bekleyin.",
+        "Yatay, dikey veya iki eksende çevirme seçeneğini belirleyip uygulayın.",
+        "Yazıların ve öznenin yönünü kontrol ederek PNG indirin."
+      ],
+      "example": {
+        "input": "Solunda kırmızı işaret olan 800 × 600 görsel; yatay çevir",
+        "output": "Kırmızı işareti sağda olan 800 × 600 PNG",
+        "explanation": "Yatay çevirme sağ ve sol konumlarını değiştirir. Piksel ölçüleri korunur; bu işlem 90 derecelik dönüş değildir. Aynalamadan sonra dosyadaki konum bilgisi değişir; yön gösteren oklar ve harita etiketleri özellikle dikkat gerektirir."
+      },
+      "issues": [
+        "Yatay aynalama okunabilir yazıları ters çevirir; belge veya logo kullanırken sonucu inceleyin.",
+        "İki eksen seçeneği hem sağ-solu hem üst-altı değiştirir; yalnız dikey çevirmeyle karıştırmayın."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Upload the image and wait until it is ready to preview.",
+        "Select horizontal, vertical or both-axis flipping and apply the change.",
+        "Check the orientation of text and subjects before downloading the PNG."
+      ],
+      "example": {
+        "input": "800 × 600 image with a red marker on the left; horizontal flip",
+        "output": "800 × 600 PNG with the red marker on the right",
+        "explanation": "Horizontal flipping exchanges left and right positions. Pixel dimensions stay the same; this operation is not a 90-degree rotation."
+      },
+      "issues": [
+        "Horizontal mirroring reverses readable text; inspect documents and logos carefully.",
+        "The both-axis option exchanges both left/right and top/bottom positions; it differs from vertical flipping alone."
+      ]
+    }
+  },
+  "image-border": {
+    "tr": {
+      "steps": [
+        "Çerçeve eklenecek görseli yükleyin ve ölçülerini kontrol edin.",
+        "Çerçeve kalınlığını piksel olarak girip rengini seçin; efekti uygulayın.",
+        "Dış ölçülerin büyüdüğünü kontrol ederek PNG indirin."
+      ],
+      "example": {
+        "input": "800 × 600 görsel; 10 piksel beyaz çerçeve",
+        "output": "820 × 620 PNG",
+        "explanation": "Her kenara 10 piksel eklenir; genişlik ve yükseklik toplam 20 piksel artar. Özgün içerik çerçevenin içine yerleşir. Çerçeve kalınlığı dört kenar için aynıdır; sağ ve sol kenarlara farklı değer atanmaz."
+      },
+      "issues": [
+        "Çerçeve içeriden boyanmaz; sabit toplam boyut gerekiyorsa önce görseli küçültün.",
+        "Büyük kaynakta kalın çerçeve çıktı piksel sınırını aşabilir; kalınlığı azaltın veya kaynağı küçültün."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Upload the image you want to frame and check its dimensions.",
+        "Enter the border thickness in pixels, choose its color and apply the effect.",
+        "Check the enlarged outer dimensions and download the PNG."
+      ],
+      "example": {
+        "input": "800 × 600 image; white border 10 pixels wide",
+        "output": "820 × 620 PNG",
+        "explanation": "Ten pixels are added on every side, increasing width and height by twenty pixels each. The original content sits inside the new frame."
+      },
+      "issues": [
+        "The frame is added outside the image; resize the source first if the final dimensions must stay fixed.",
+        "A thick border around a large source can exceed the output pixel limit; reduce thickness or resize the source."
+      ]
+    }
+  },
+  "round-image-corners": {
+    "tr": {
+      "steps": [
+        "Köşeleri yuvarlanacak görseli seçin.",
+        "Köşe yarıçapını piksel olarak girin ve efekti uygulayın.",
+        "Köşeleri önizlemede kontrol ederek saydamlığı koruyan PNG indirin."
+      ],
+      "example": {
+        "input": "800 × 600 görsel; yarıçap 32 piksel",
+        "output": "800 × 600 PNG; yuvarlak köşelerin dışında saydam alan",
+        "explanation": "Tuval büyüklüğü değişmez. Yalnız köşe bölgeleri maskelenir; görsele renkli bir çerçeve veya CSS stili eklenmez. Sıfır yarıçap seçildiğinde köşeler kesilmez; büyük değerler için kaynak görselin kısa kenarını dikkate alın."
+      },
+      "issues": [
+        "Yarıçap kısa kenarın yarısından büyükse bu üst sınıra kısılır; sayı artırmak sonsuza kadar yuvarlatmaz.",
+        "JPEG’e sonradan dönüştürmek saydam köşeleri kaybettirir; hedef uygulamada PNG kullanın."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Choose the image whose corners you want to round.",
+        "Enter the corner radius in pixels and apply the effect.",
+        "Inspect the corners in the preview and download a PNG to retain transparency."
+      ],
+      "example": {
+        "input": "800 × 600 image; corner radius 32 pixels",
+        "output": "800 × 600 PNG with transparent areas outside the rounded corners",
+        "explanation": "Canvas dimensions remain unchanged. Only the corner areas are masked; the tool adds neither a colored border nor a CSS style."
+      },
+      "issues": [
+        "Radius is capped at half the shorter side; increasing it further does not make the image rounder.",
+        "Converting the result to JPEG later removes transparent corners; use PNG in the destination application."
+      ]
+    }
+  },
+  "rotate-pdf-pages": {
+    "tr": {
+      "steps": [
+        "Tek PDF yükleyin; tüm sayfaları mı belirli sayfaları mı döndüreceğinizi seçin.",
+        "90°, 180° veya 270° açısını belirleyin; seçili sayfalarda aralık alanını doldurun.",
+        "İşlemi uygulayıp PDF indirin; ilk ve son etkilenen sayfanın yönünü kontrol edin."
+      ],
+      "example": {
+        "input": "3 sayfalı PDF; yalnız 2. sayfa; 90°",
+        "output": "3 sayfalı PDF; 2. sayfanın dönüşüne 90° eklenir",
+        "explanation": "Sayfalar silinmez veya yeniden sıralanmaz. Dönüş kaynak sayfanın mevcut açısına eklenir; önceden döndürülmüş sayfada son yön farklı olabilir."
+      },
+      "issues": [
+        "Tüm sayfalar açıkken yazdığınız aralık belirleyici değildir; yalnız seçilen sayfalar için ilgili modu kullanın.",
+        "Sayfa numaraları birden başlar; dosya dışındaki numaralar veya ters aralıklar kabul edilmez."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Load one PDF and choose whether to rotate all pages or selected pages.",
+        "Select 90°, 180° or 270°; fill the page range when rotating selected pages.",
+        "Apply the edit, download the PDF and inspect the first and last affected pages."
+      ],
+      "example": {
+        "input": "Three-page PDF; page 2 only; 90°",
+        "output": "Three-page PDF with 90° added to page 2’s rotation",
+        "explanation": "Pages are neither removed nor reordered. The rotation is added to the page’s existing angle, so a previously rotated source can end in a different orientation."
+      },
+      "issues": [
+        "When all-pages mode is active, a typed range does not limit the operation; choose selected-pages mode for that.",
+        "Page numbers start at one; out-of-range numbers and descending ranges are invalid."
+      ]
+    }
+  },
+  "reorder-pdf-pages": {
+    "tr": {
+      "steps": [
+        "Sıralanacak tek PDF dosyasını yükleyin.",
+        "Her sayfayı tam bir kez içeren yeni sırayı virgülle yazın; artan aralıklar da kullanabilirsiniz.",
+        "Sıralamayı uygulayıp PDF indirin; sayfa başlıklarını yeni sırayla karşılaştırın."
+      ],
+      "example": {
+        "input": "3 sayfalı PDF; sıra 3,1,2",
+        "output": "Özgün 3, 1, 2 sırasıyla 3 sayfalı PDF",
+        "explanation": "Sayılar kaynak dosyadaki sayfa numaralarıdır. İlk çıktı sayfası kaynakta üçüncü sayfadır; belge sayfa sayısı değişmez. Yeni sıra tüm sayfaları kapsadığı için sonuç belgesinin başlangıç sayfa sayısı da korunur."
+      },
+      "issues": [
+        "Eksik veya yinelenen numara reddedilir; 3,1 yalnız iki sayfa seçimi değildir.",
+        "3-1 gibi azalan aralık kullanmayın; ters sıra için 3,2,1 biçiminde tek tek yazın."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Upload the single PDF whose pages you want to reorder.",
+        "Type a comma-separated order containing every page exactly once; ascending ranges are also accepted.",
+        "Apply the order, download the PDF and compare page headings with your intended sequence."
+      ],
+      "example": {
+        "input": "Three-page PDF; order 3,1,2",
+        "output": "Three-page PDF in original-page order 3, 1, 2",
+        "explanation": "Numbers refer to pages in the source document. The first output page is the source’s third page, and the total page count remains unchanged."
+      },
+      "issues": [
+        "Missing or repeated page numbers are rejected; 3,1 is not a valid way to select only two pages here.",
+        "Do not use descending ranges such as 3-1; write 3,2,1 explicitly for reverse order."
+      ]
+    }
+  },
+  "delete-pdf-pages": {
+    "tr": {
+      "steps": [
+        "Tek PDF yükleyin ve hangi sayfaların kaldırılacağını belirleyin.",
+        "Silinecek sayfaları 2,4-5 gibi virgülle ayrılmış numara ve aralıklarla yazın.",
+        "Silme işlemini uygulayıp kalan sayfa sayısını kontrol ederek yeni PDF indirin."
+      ],
+      "example": {
+        "input": "5 sayfalı PDF; silinecek sayfalar 2,4",
+        "output": "Özgün 1, 3 ve 5. sayfalardan oluşan 3 sayfalı PDF",
+        "explanation": "Girdi tutulacak sayfaları değil silinecek sayfaları belirtir. Kalan sayfaların özgün sırası korunur; kaynak dosya değiştirilmez. Sayfa üzerindeki basılı numaralar yeniden yazılmaz; yalnız belgedeki sayfa nesneleri çıkarılır."
+      },
+      "issues": [
+        "Tüm sayfaları silmek geçersizdir; sonuçta en az bir sayfa kalmalıdır.",
+        "Özgün sayfa numaralarını kullanın; ilk numarayı sildikten sonra sonraki numaraları yeniden saymayın."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Upload one PDF and identify the pages you want to remove.",
+        "Enter pages to delete as comma-separated numbers and ranges, such as 2,4-5.",
+        "Apply deletion, check the remaining page count and download the new PDF."
+      ],
+      "example": {
+        "input": "Five-page PDF; delete pages 2,4",
+        "output": "Three-page PDF containing original pages 1, 3 and 5",
+        "explanation": "The input identifies pages to remove, not pages to retain. Remaining pages keep their original order, and the source file is unchanged."
+      },
+      "issues": [
+        "Deleting every page is invalid; at least one page must remain in the result.",
+        "Use original page numbers throughout; do not renumber later entries after accounting for an earlier deletion."
+      ]
+    }
+  },
+  "combine-images": {
+    "tr": {
+      "steps": [
+        "Birleştirilecek görselleri seçin ve listedeki oklarla sıralarını düzenleyin.",
+        "Yan yana veya alt alta yerleşimi seçin ve uygulayın.",
+        "Önizleme ile toplam ölçüleri inceleyip tek PNG indirin."
+      ],
+      "example": {
+        "input": "200 × 100 ve 300 × 100 iki görsel; yatay",
+        "output": "500 × 100 PNG",
+        "explanation": "Yatay birleşimde genişlikler toplanır, en büyük yükseklik kullanılır. Görseller kendi ölçülerinde çizilir; otomatik eşit boyutlandırma yapılmaz. İlk görsel sol üstten başlar; kısa kalan görseller büyük komşusuna göre ortalanmaz ve esnetilmez."
+      },
+      "issues": [
+        "Farklı yüksekliklerde yatay veya farklı genişliklerde dikey birleşimde boş saydam alan kalabilir.",
+        "Dosya sırası anlamı değiştirebilir; indirmeden önce listedeki ve önizlemedeki sırayı karşılaştırın."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Select the images to combine and arrange their order using the list arrows.",
+        "Choose side-by-side or stacked placement and apply the operation.",
+        "Inspect the preview and total dimensions, then download one PNG."
+      ],
+      "example": {
+        "input": "Two images sized 200 × 100 and 300 × 100; horizontal layout",
+        "output": "500 × 100 PNG",
+        "explanation": "Horizontal layout adds widths and uses the tallest image’s height. Images retain their own dimensions rather than being automatically resized to equal sizes."
+      },
+      "issues": [
+        "Unequal heights in horizontal layout or unequal widths in vertical layout can leave transparent empty space.",
+        "File order can change the meaning of a combined image; compare the list with the preview before downloading."
+      ]
+    }
+  },
+  "blur-image": {
+    "tr": {
+      "steps": [
+        "Bulanıklaştırılacak görseli yükleyin.",
+        "0 ile 50 arasında bulanıklık yarıçapı seçin ve uygulayın.",
+        "Önizleme yeterliyse PNG indirin; gerekirse yarıçapı değiştirip yeniden uygulayın."
+      ],
+      "example": {
+        "input": "800 × 600 görsel; bulanıklık yarıçapı 0",
+        "output": "800 × 600 PNG; bulanıklık uygulanmaz",
+        "explanation": "Sıfır yarıçap dönüşümü sınamak için kullanılabilir. Daha yüksek değerler komşu pikselleri karıştırır; çıktı ölçüleri değişmez. Efekt görselin tamamına uygulanır; yalnız belirli bir yüz veya dikdörtgen bölge seçme seçeneği yoktur."
+      },
+      "issues": [
+        "Bulanıklık hassas metin veya yüzleri güvenli biçimde gizlediğini garanti etmez; gizlilik için bilgiyi kaldırın.",
+        "Tarayıcı tuval bulanıklığını desteklemiyorsa işlem hata verebilir; desteklenmeyen efekt sessizce başarı sayılmaz."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Upload the image you want to blur.",
+        "Choose a blur radius between 0 and 50 and apply the effect.",
+        "Download the PNG if the preview is suitable; otherwise change the radius and apply again."
+      ],
+      "example": {
+        "input": "800 × 600 image; blur radius 0",
+        "output": "800 × 600 PNG without added blur",
+        "explanation": "A zero radius is useful for checking the conversion workflow. Higher values blend neighboring pixels without changing the output image dimensions."
+      },
+      "issues": [
+        "Blur does not guarantee that sensitive text or faces are safely concealed; remove the information when privacy matters.",
+        "The operation may fail if the browser lacks canvas filter support; an unsupported effect is not silently treated as success."
+      ]
+    }
+  },
+  "invert-image-colors": {
+    "tr": {
+      "steps": [
+        "Renkleri ters çevrilecek görseli seçin.",
+        "Efekti uygulayarak sonuç önizlemesini oluşturun.",
+        "Renklerin ve saydam bölgelerin görünümünü inceleyip PNG indirin."
+      ],
+      "example": {
+        "input": "RGBA(10,20,30,128) piksel",
+        "output": "RGBA(245,235,225,128)",
+        "explanation": "Her renk kanalı 255 değerinden çıkarılır; alfa kanalı değişmez. Örnek doğrudan piksel hesabıdır; dosya kodlaması farklı baytlar üretebilir. Örneğin kırmızı bileşen 255 - 10 = 245 olarak bulunur. Yeşil ve mavi için aynı işlem yapılır. Saydamlığın korunması, yarı saydam rengin her arka planda aynı görünmesini sağlamaz."
+      },
+      "issues": [
+        "Renk ters çevirme görseli aynalamaz; konumlar ve ölçüler aynı kalır.",
+        "Bu işlem otomatik karanlık tema düzeltmesi değildir; fotoğraflar ve logolar beklenmeyen renklere dönüşebilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Select the image whose colors you want to invert.",
+        "Apply the effect to generate a result preview.",
+        "Inspect the new colors and transparent regions, then download the PNG."
+      ],
+      "example": {
+        "input": "RGBA(10,20,30,128) pixel",
+        "output": "RGBA(245,235,225,128)",
+        "explanation": "Each color channel is subtracted from 255 while alpha remains unchanged. This is a direct pixel calculation; image encoding may produce different file bytes. For example, the red component becomes 255 - 10 = 245; the other channels follow the same rule."
+      },
+      "issues": [
+        "Color inversion does not mirror the image; positions and dimensions stay the same.",
+        "This is not automatic dark-theme correction; photographs and logos may turn into unexpected colors."
+      ]
+    }
+  },
+  "trim-audio": {
+    "tr": {
+      "steps": [
+        "Ses dosyasını seçin; çözümleme bitene kadar bekleyin ve toplam süreyi kontrol edin.",
+        "Başlangıç ve bitişi saniye cinsinden yazın; bitiş başlangıçtan büyük olmalıdır.",
+        "Sesi işleyin, oynatıcıyla kesimi dinleyin ve WAV indirin."
+      ],
+      "example": {
+        "input": "10 saniyelik ses; başlangıç 2; bitiş 5",
+        "output": "3 saniyelik, 44,1 kHz PCM16 WAV",
+        "explanation": "Çıktı kaynakta ikinci saniyeden beşinci saniyeye kadar olan bölümdür. Süre örneği örnekleme sınırına göre yuvarlanabilir. Dosyadaki başlangıç sessizliği seçimin içindeyse sonuçta da kalır; otomatik temizleme uygulanmaz."
+      },
+      "issues": [
+        "Bitiş değeri kaynak süresini aşamaz; dakika:saniye yerine saniye değerini girin.",
+        "Çıktı MP3 değildir; WAV sıkıştırılmamış olduğundan kısa bir kesim bile kaynak MP3’ten büyük olabilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Choose an audio file, wait for decoding and check its total duration.",
+        "Enter start and end in seconds, with the end strictly after the start.",
+        "Process the audio, listen to the cut in the player and download the WAV."
+      ],
+      "example": {
+        "input": "Ten-second audio; start 2; end 5",
+        "output": "Three-second, 44.1 kHz PCM16 WAV",
+        "explanation": "The output covers the section from second two to second five of the source. Selection boundaries are rounded to audio sample positions."
+      },
+      "issues": [
+        "The end cannot exceed source duration; enter a number of seconds rather than minutes:seconds notation.",
+        "Output is not MP3; uncompressed WAV means even a short cut can be larger than the source MP3."
+      ]
+    }
+  },
+  "join-audio": {
+    "tr": {
+      "steps": [
+        "Birleştirilecek ses dosyalarını seçip çözümlemenin bitmesini bekleyin.",
+        "Listedeki oklarla klipleri doğru sıraya getirin; toplam sürenin sınırı aşmadığını kontrol edin.",
+        "Sesi işleyin, birleşme noktalarını dinleyin ve WAV indirin."
+      ],
+      "example": {
+        "input": "Önce 2 saniyelik A, sonra 3 saniyelik B",
+        "output": "5 saniyelik WAV; A ardından B",
+        "explanation": "Klipler peş peşe eklenir; üst üste mikslenmez. Farklı kanal sayılarında mono klip stereo kanallara kopyalanabilir. Çıktı tek dosyadır; özgün kliplerin ayrı dosya adları veya bölüm işaretleri WAV içine eklenmez."
+      },
+      "issues": [
+        "Çapraz geçiş veya otomatik sessizlik kaldırma uygulanmaz; birleşim yerinde ani ses değişimi kalabilir.",
+        "Sıralama dosya adlarına göre otomatik garanti edilmez; listedeki gerçek sırayı kontrol edin."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Select the audio files to join and wait for decoding to finish.",
+        "Arrange clips using the list arrows and check that their total duration fits the limit.",
+        "Process the audio, listen around the joins and download the WAV."
+      ],
+      "example": {
+        "input": "Two-second clip A, followed by three-second clip B",
+        "output": "Five-second WAV containing A then B",
+        "explanation": "Clips are concatenated sequentially rather than mixed on top of each other. Mono content can be copied into both channels when joining with stereo content."
+      },
+      "issues": [
+        "No crossfade or automatic silence removal is applied; abrupt changes may remain at clip boundaries.",
+        "Filename order is not an automatic ordering guarantee; check the actual order shown in the list."
+      ]
+    }
+  },
+  "normalize-audio": {
+    "tr": {
+      "steps": [
+        "Ses dosyasını yükleyip çözümleme tamamlanana kadar bekleyin.",
+        "Hedef tepe seviyesini -12 ile 0 dB arasında seçin ve işleyin.",
+        "Sonucu dinleyin; uygunsa PCM16 WAV dosyasını indirin."
+      ],
+      "example": {
+        "input": "Tepe genliği 0,5 olan ses; hedef 0 dB",
+        "output": "Tepe genliği 1 olan ses; kazanç 2",
+        "explanation": "Tüm kanallara aynı kazanç uygulanır; en yüksek mutlak örnek hedefe taşınır. Tam sessiz kaynak sessiz kalır. Stereo kaynakta kanalların birbirine göre düzeyi korunur; kanallar bağımsız ayrı tepelere yükseltilmez."
+      },
+      "issues": [
+        "Tepe normalleştirme LUFS ses yüksekliği eşitlemesi değildir; iki kayıt yine farklı gürlükte duyulabilir.",
+        "Normalleştirme gürültüyü temizlemez; düşük seviyeli kayıtta arka plan sesi de yükselir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Upload an audio file and wait for decoding to finish.",
+        "Choose a target peak between -12 and 0 dB and process the audio.",
+        "Listen to the result and download the PCM16 WAV when it is suitable."
+      ],
+      "example": {
+        "input": "Audio with peak amplitude 0.5; target 0 dB",
+        "output": "Audio with peak amplitude 1; gain 2",
+        "explanation": "The same gain is applied across all channels, moving the highest absolute sample to the target. A completely silent source remains silent."
+      },
+      "issues": [
+        "Peak normalization is not LUFS loudness matching; two recordings can still sound different in perceived loudness.",
+        "Normalization does not remove noise; raising a quiet recording also raises its background noise."
+      ]
+    }
+  },
+  "css-gradient-generator": {
+    "tr": {
+      "steps": [
+        "Başlangıç ve bitiş renklerini #RGB veya #RRGGBB biçiminde girin ya da seçicileri kullanın.",
+        "0 ile 360 arasında tam sayı açı girin ve gradyanı oluşturun.",
+        "Önizlemeyi inceleyin; CSS bildirimini kopyalayıp hedef seçicinin içine yapıştırın."
+      ],
+      "example": {
+        "input": "#000; #fff; açı 90",
+        "output": "background: linear-gradient(90deg, #000000 0%, #ffffff 100%);",
+        "explanation": "Kısa HEX değerleri altı haneye açılır. CSS’de 90 derece soldan sağa yönelir; çıktı tam bir seçici bloğu değildir."
+      },
+      "issues": [
+        "Renk adı, rgb() veya alfa içeren HEX yerine desteklenen HEX biçimlerini kullanın.",
+        "Gradyan üzerindeki metnin kontrastı konuma göre değişir; yalnız uç renklerden birini sınamak yeterli olmayabilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter the start and end colors as #RGB or #RRGGBB, or use the color pickers.",
+        "Set an integer angle from 0 to 360 and generate the gradient.",
+        "Inspect the preview, then copy the CSS declaration into the intended selector."
+      ],
+      "example": {
+        "input": "#000; #fff; angle 90",
+        "output": "background: linear-gradient(90deg, #000000 0%, #ffffff 100%);",
+        "explanation": "Short HEX values expand to six digits. In CSS, 90 degrees points from left to right; the result is a declaration rather than a complete selector block."
+      },
+      "issues": [
+        "Use the supported HEX formats rather than color names, rgb() or HEX with alpha.",
+        "Text contrast over a gradient varies by position; checking only one endpoint color may be insufficient."
+      ]
+    }
+  },
+  "css-box-shadow-generator": {
+    "tr": {
+      "steps": [
+        "Yatay ve dikey kaymayı, bulanıklığı ve yayılmayı piksel cinsinden girin.",
+        "Gölge rengini, opaklığını ve gerekiyorsa iç gölge seçeneğini belirleyin.",
+        "Gölgeli önizlemeyi oluşturup CSS bildirimini kopyalayın; hedef öğede deneyin."
+      ],
+      "example": {
+        "input": "X=0, Y=4, bulanıklık=12, yayılma=0, #000, opaklık=25; iç gölge kapalı",
+        "output": "box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.25);",
+        "explanation": "Pozitif dikey kayma gölgeyi aşağı taşır. Yüzde 25 opaklık CSS alfa değeri 0.25 olarak yazılır. Üretilen satırın sonundaki noktalı virgül, başka CSS bildirimleriyle aynı blokta kullanılmasını sağlar."
+      },
+      "issues": [
+        "Negatif kayma veya yayılma geçerlidir; negatif bulanıklık değeri geçerli değildir.",
+        "Üst öğedeki overflow:hidden gölgeyi kesebilir; kopyalanan CSS doğru olsa da hedef düzeni inceleyin."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter horizontal and vertical offsets, blur and spread in pixels.",
+        "Choose the shadow color and opacity, enabling inset when you need an inner shadow.",
+        "Generate the preview, copy the CSS declaration and test it on the target element."
+      ],
+      "example": {
+        "input": "X=0, Y=4, blur=12, spread=0, #000, opacity=25; inset off",
+        "output": "box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.25);",
+        "explanation": "A positive vertical offset moves the shadow downward. Twenty-five percent opacity becomes CSS alpha 0.25 in the generated declaration."
+      },
+      "issues": [
+        "Negative offsets and spread are valid, but a negative blur radius is invalid.",
+        "A parent with overflow:hidden can clip the shadow; inspect the target layout even when the generated CSS is correct."
+      ]
+    }
+  },
+  "aspect-ratio-calculator": {
+    "tr": {
+      "steps": [
+        "Genişlik ve yüksekliği aynı birimde, pozitif tam sayı olarak girin.",
+        "Hesaplama düğmesine basarak sadeleştirilmiş genişlik:yükseklik oranını okuyun.",
+        "Oranı hedef görsel veya video alanıyla karşılaştırın; ölçüleri ters girmediğinizi kontrol edin."
+      ],
+      "example": {
+        "input": "Genişlik 1920; yükseklik 1080",
+        "output": "16:9",
+        "explanation": "Her iki sayı ortak bölen 120 ile sadeleştirilir. Sonuç bir oran bildirir; görsel dosyasını yeniden boyutlandırmaz veya kırpmaz. 1080 × 1920 girildiğinde sonuç 9:16 olur; genişlik ile yüksekliğin sırası anlam taşır."
+      },
+      "issues": [
+        "Genişliği piksel, yüksekliği santimetre olarak girmeyin; birimler aynı olmalıdır.",
+        "Sıfır, negatif veya ondalıklı ölçüler kabul edilmez; doğru pozitif tam sayı boyutlarını kullanın."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter width and height as positive integers measured in the same unit.",
+        "Calculate and read the reduced width:height ratio.",
+        "Compare that ratio with the destination image or video area, checking that the dimensions are not reversed."
+      ],
+      "example": {
+        "input": "Width 1920; height 1080",
+        "output": "16:9",
+        "explanation": "Both dimensions are reduced by their common divisor of 120. The result describes a proportion; it does not resize or crop an image file."
+      },
+      "issues": [
+        "Do not mix pixels for width with centimetres for height; both inputs must use the same unit.",
+        "Zero, negative and fractional dimensions are rejected; use the correct positive integer dimensions."
+      ]
+    }
+  },
+  "css-border-radius-generator": {
+    "tr": {
+      "steps": [
+        "Sol üst, sağ üst, sağ alt ve sol alt köşe yarıçaplarını piksel olarak girin.",
+        "Her köşe için 0 ile 200 arasında tam sayı kullanıp CSS oluşturun.",
+        "Önizlemeyi inceleyin; bildirimi kopyalayıp hedef öğenin stiline ekleyin."
+      ],
+      "example": {
+        "input": "Sol üst 8; sağ üst 16; sağ alt 24; sol alt 32",
+        "output": "border-radius: 8px 16px 24px 32px;",
+        "explanation": "CSS değer sırası sol üstten başlayarak saat yönündedir. Önizlemedeki kutu ölçüsü ile hedef öğenin ölçüsü farklıysa görünüm de farklı olabilir."
+      },
+      "issues": [
+        "Dört değer sırasını üst-alt veya sağ-sol çiftleri sanmayın; her değer ayrı köşeyi belirtir.",
+        "Bu araç CSS üretir, resim dosyasını düzenlemez; taşan alt öğeleri kırpmak için ayrıca overflow ayarı gerekebilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter pixel radii for the top-left, top-right, bottom-right and bottom-left corners.",
+        "Use an integer from 0 to 200 for each corner and generate the CSS.",
+        "Inspect the preview, copy the declaration and add it to the target element’s styles."
+      ],
+      "example": {
+        "input": "Top-left 8; top-right 16; bottom-right 24; bottom-left 32",
+        "output": "border-radius: 8px 16px 24px 32px;",
+        "explanation": "CSS values run clockwise from the top-left corner. The appearance can differ when the destination element has different dimensions from the preview box."
+      },
+      "issues": [
+        "Do not interpret four values as top/bottom or left/right pairs; each value belongs to a separate corner.",
+        "This tool generates CSS rather than editing an image file; clipping overflowing child elements may also require an overflow rule."
+      ]
+    }
+  }
+}

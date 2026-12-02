@@ -143,7 +143,7 @@
   "conversionReady": "Conversão concluída. Resultado pronto.",
   "devInputHint": "Cole o texto para converter aqui",
   "passwordTitle": "Gerador de senhas aleatórias",
-  "passwordDesc": "Gere uma senha no seu dispositivo usando Web Crypto. Pelo menos um personagem de cada grupo selecionado está incluído. As senhas não são armazenadas.",
+  "passwordDesc": "Gere uma senha no seu dispositivo usando Web Crypto. Pelo menos um caractere de cada grupo selecionado está incluído. As senhas não são armazenadas.",
   "passwordLength": "Comprimento da senha (8–128)",
   "passwordUpper": "Letras maiúsculas (A–Z)",
   "passwordLower": "Letras minúsculas (a–z)",

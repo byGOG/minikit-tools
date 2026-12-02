@@ -1,0 +1,1362 @@
+{
+  "word-counter": {
+    "tr": {
+      "steps": [
+        "Son metni alana yapıştırın; sayıya dahil olacak başlıkları da ekleyin.",
+        "Yazdıkça güncellenen kelime ve görünür karakter sayılarını ayrı ayrı inceleyin.",
+        "Okuma süresini yaklaşık planlama için kullanın; düzenlemeden sonra sayıları yeniden kontrol edin."
+      ],
+      "example": {
+        "input": "Hello world",
+        "output": "2 words; 11 characters; 1 second",
+        "explanation": "İki kelimenin 200 kelime/dakika hızındaki süresi yukarı yuvarlanarak bir saniye olur. Noktalama işaretleri tek başına birer sözcük değildir; sayı dizileri kelime segmentasyonunda ayrı öğeler olabilir."
+      },
+      "issues": [
+        "Boşluklar karakter sayısına dahildir; kelime ve karakter toplamları birbirinin yerine kullanılamaz.",
+        "Emoji kelime sayılmayabilir; modern tarayıcı birleşik emojiyi tek görünür karakter olarak sayar."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste the final text, including any headings that belong in the count.",
+        "Inspect the word and visible-character totals separately as the text changes.",
+        "Use reading time for approximate planning and recheck the totals after editing."
+      ],
+      "example": {
+        "input": "Hello world",
+        "output": "2 words; 11 characters; 1 second",
+        "explanation": "At 200 words per minute, the estimate for two words rounds up to one second."
+      },
+      "issues": [
+        "Spaces contribute to characters; word and character totals measure different things.",
+        "An emoji may add no words; a modern browser counts a combined emoji as one visible character."
+      ]
+    }
+  },
+  "case-converter": {
+    "tr": {
+      "steps": [
+        "Kaynak metni yapıştırın ve sayfanın dilini kontrol edin.",
+        "Büyük harf veya küçük harf düğmesini seçerek dönüşümü uygulayın.",
+        "Özel harfleri kontrol edin ve kopyalayın; kaynak metin girişte kalır."
+      ],
+      "example": {
+        "input": "istanbul ısparta (tr, upper)",
+        "output": "İSTANBUL ISPARTA",
+        "explanation": "Bu çıktı Türkçe büyük harf kurallarını kullanır; sayfa dili harf eşlemesini belirler. Noktalama, satır sonları ve boşluklar bu işlemde korunur; yalnız harflerin büyük veya küçük biçimleri değiştirilir."
+      },
+      "issues": [
+        "Türkçe i ve ı farklı büyük harflere dönüşür; İngilizce sayfada sonuç farklı olabilir.",
+        "Dönüşüm karakter sayısını değiştirebilir; Almanca ß büyük harfte SS olur."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste the source text and check the language of the page.",
+        "Choose the uppercase or lowercase button to apply the required transformation.",
+        "Review special letters before copying; the original stays in the input."
+      ],
+      "example": {
+        "input": "istanbul ısparta (tr, upper)",
+        "output": "İSTANBUL ISPARTA",
+        "explanation": "This output follows Turkish uppercase rules; the page language determines locale-sensitive letter mapping. Whitespace stays unchanged."
+      },
+      "issues": [
+        "Turkish i and dotless ı have different uppercase forms; English casing can produce another result.",
+        "Conversion can change character length: German ß becomes SS in uppercase."
+      ]
+    }
+  },
+  "duplicate-line-remover": {
+    "tr": {
+      "steps": [
+        "Her kaydı ayrı satıra yazın; tercih ettiğiniz yazımı ilk sıraya koyun.",
+        "Gerekiyorsa harf duyarlılığını ve kenar boşluklarını yok saymayı etkinleştirin.",
+        "Kaldırılan satır sayısını inceleyin ve kalan listeyi özgün sırasında kopyalayın."
+      ],
+      "example": {
+        "input": "A\na\nB; ignore case on",
+        "output": "A\nB",
+        "explanation": "İkinci a kaldırılır; ilk satırdaki büyük A korunur ve kaldırılan satır sayısı birdir. Sıralama yapılmadığından kayıtların ilk görünme düzeni değişmez; alfabetik sonuç gerekiyorsa kalan listeyi ayrıca sıralayın."
+      },
+      "issues": [
+        "Boşlukları yok saymak ilk korunan satırı kırpmaz; yalnızca karşılaştırmayı değiştirir.",
+        "Tekrarlanan boş satırlar da birleştirilir; eşdeğer Unicode yazımları normalleştirilerek eşleşebilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter one record per line, placing the spelling you want retained first.",
+        "Enable ignoring case or surrounding spaces when these differences should not distinguish records.",
+        "Inspect the removed-line count and copy the retained list in its original order."
+      ],
+      "example": {
+        "input": "A\na\nB; ignore case on",
+        "output": "A\nB",
+        "explanation": "The second a is removed; the first uppercase A is retained and the removed-line count is one."
+      },
+      "issues": [
+        "Ignoring spaces changes the comparison key without trimming the first retained line.",
+        "Repeated blank lines also collapse, and canonically equivalent Unicode spellings can match."
+      ]
+    }
+  },
+  "text-sorter": {
+    "tr": {
+      "steps": [
+        "Öğeleri ayrı satırlara yapıştırın; her satır tek kayıt olarak sıralanır.",
+        "Artan veya azalan sıralamayı seçin ve sayfanın dilini kontrol edin.",
+        "Sonucu inceleyip kopyalayın; yinelenen satırlar sıralamada korunur."
+      ],
+      "example": {
+        "input": "item10\nitem2\nitem1; ascending",
+        "output": "item1\nitem2\nitem10",
+        "explanation": "Satırlardaki sayılar doğal sayısal sıraya göre karşılaştırılır; kayıtların içeriği yeniden yazılmaz. Sayı içeren dosya adları veya sıra kodları için bu davranış yararlıdır; kayıtları tekilleştirmek ayrı bir işlemdir."
+      },
+      "issues": [
+        "Sayısal karşılaştırma item2 öğesini item10 önüne yerleştirir; düz karakter sırası beklemeyin.",
+        "Boş satırlar silinmez; aksanlı harflerin sırası kullanılan dilin kurallarına bağlıdır."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste one item per line; each complete line is treated as one sortable record.",
+        "Choose ascending or descending order and check the language of the page.",
+        "Review and copy the result; repeated records are retained in the sorted list."
+      ],
+      "example": {
+        "input": "item10\nitem2\nitem1; ascending",
+        "output": "item1\nitem2\nitem10",
+        "explanation": "Digit sequences use natural numeric ordering; the contents of individual records are not rewritten."
+      },
+      "issues": [
+        "Numeric comparison places item2 before item10 instead of comparing individual digits lexically.",
+        "Blank lines remain, and accented letters follow the selected language’s collation rules."
+      ]
+    }
+  },
+  "password-generator": {
+    "tr": {
+      "steps": [
+        "8–128 arasında tam sayı uzunluk girin ve en az bir karakter grubu seçin.",
+        "Üret düğmesine basın; seçilen her gruptan en az bir karakter eklenir.",
+        "Sonucu kopyalayın ve kullanılacağı hizmetin karakter kurallarına uygunluğunu kontrol edin."
+      ],
+      "example": {
+        "input": "length 8; digits only",
+        "output": "8 digits, e.g. 48290613",
+        "explanation": "Bu yalnızca olası bir örnektir; belirli rakamlar vaat edilmez. Sabit koşul sekiz rakamdır. Yalnız rakam seçili olduğundan harf veya sembol eklenmez; tekrar eden rakamlar yine geçerli bir çıktı oluşturabilir."
+      },
+      "issues": [
+        "Tüm grupları kapatmak veya kesirli uzunluk girmek geçersizdir.",
+        "Her üretimde aynı sonucu beklemeyin; örnek yalnızca uzunluk ve alfabe koşulunu gösterir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter an integer length from 8 to 128 and select at least one character group.",
+        "Generate a password; at least one character from every selected group is included.",
+        "Copy the result and check that its characters satisfy the destination service’s rules."
+      ],
+      "example": {
+        "input": "length 8; digits only",
+        "output": "8 digits, e.g. 48290613",
+        "explanation": "This is a possible sample rather than a promised sequence. The invariant is exactly eight decimal digits."
+      },
+      "issues": [
+        "Disabling every group or choosing a fractional length produces invalid options.",
+        "Repeated generation need not reproduce a value; the example describes length and alphabet only."
+      ]
+    }
+  },
+  "unit-converter": {
+    "tr": {
+      "steps": [
+        "Önce uzunluk, kütle, sıcaklık, hacim veya hız kategorisini seçin.",
+        "Sayısal değeri girin ve kaynak ile hedef birimleri ilgili menülerden belirleyin.",
+        "Hesaplayın; sonucu kullanmadan önce dönüşüm yönünü ve birim adlarını kontrol edin."
+      ],
+      "example": {
+        "input": "1 km → m",
+        "output": "1000",
+        "explanation": "Bir kilometre 1000 metredir; menülerin yönünü ters çevirmek aynı sonucu vermez. Kategori değiştirince birim seçimlerini yeniden inceleyin; eski kategorinin birim adları yeni büyüklüğe uygulanamaz."
+      },
+      "issues": [
+        "Sayı alanına binlik ayırıcı veya birim metni eklemeyin; virgül ondalık ayırıcı olabilir.",
+        "Sıcaklık mutlak sıfırın altında olamaz; US gal Amerikan galonunu ifade eder."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Choose length, mass, temperature, volume, or speed before setting the units.",
+        "Enter the numeric value and select its source and destination units from the menus.",
+        "Calculate and verify the conversion direction and unit names before using the result."
+      ],
+      "example": {
+        "input": "1 km → m",
+        "output": "1000",
+        "explanation": "One kilometre is 1000 metres; reversing the unit selections changes the conversion direction and result."
+      },
+      "issues": [
+        "Do not put grouping separators or unit names in the value; a comma can represent a decimal point.",
+        "Temperatures below absolute zero are rejected; US gal means a US gallon."
+      ]
+    }
+  },
+  "percentage-calculator": {
+    "tr": {
+      "steps": [
+        "Yüzdesini bulma, oran veya değişim modunu ihtiyacınıza göre seçin.",
+        "Moda göre değişen alan etiketlerini okuyup sayıları doğru sırada girin.",
+        "Hesaplayın ve çıktının miktar mı yüzde oranı mı olduğunu seçilen moda göre yorumlayın."
+      ],
+      "example": {
+        "input": "of: 15, 200",
+        "output": "30",
+        "explanation": "15/100 × 200 = 30; bu mod yüzde oranı yerine hesaplanan miktarı döndürür. Farklı moddaki aynı iki sayı farklı soruları yanıtlar; karşılaştırma yaparken mod bilgisini de not edin."
+      },
+      "issues": [
+        "Oran modunda bütün sıfır olamaz; değişim modunda başlangıç sıfır olamaz.",
+        "Değişim eski değerin mutlak değerine bölünür; negatif başlangıçta işaret yorumuna dikkat edin."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Select percentage of a value, percentage ratio, or percentage change as appropriate.",
+        "Read the labels that change with the mode and enter values in the requested order.",
+        "Calculate and interpret the output as an amount or percentage according to that mode."
+      ],
+      "example": {
+        "input": "of: 15, 200",
+        "output": "30",
+        "explanation": "15/100 × 200 equals 30; this mode returns the calculated amount rather than a percentage ratio."
+      },
+      "issues": [
+        "A ratio cannot have a zero total; percentage change cannot have a zero starting value.",
+        "Change divides by the absolute old value, which matters for negative starting values."
+      ]
+    }
+  },
+  "find-and-replace": {
+    "tr": {
+      "steps": [
+        "Kaynak metni girin ve aranacak tam karakter dizisini ayrı alana yazın.",
+        "Yeni metni girin; eşleşmeleri silmek için yerine yazılacak alanı boş bırakın.",
+        "İşlemi uygulayın, değiştirme sayısını kontrol edin ve sonucu kopyalayın."
+      ],
+      "example": {
+        "input": "banana; find ana; replace X",
+        "output": "bXna",
+        "explanation": "İlk ana eşleşmesi tüketildiği için çakışan ikinci ana eşleşmez; yalnızca bir değiştirme yapılır. Değiştirme metnindeki dolar veya ters eğik çizgi özel komut değildir; yazıldığı gibi yeni metne eklenir."
+      },
+      "issues": [
+        "Arama harfe duyarlı ve düz metindir; nokta düzenli ifade jokeri değildir.",
+        "Boş arama kabul edilmez; eşleşmeler çakışmadan soldan sağa tüketilir, yeni çıktı tekrar aranmaz."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter the source text and the exact sequence to find in its own field.",
+        "Enter replacement text, or leave the replacement field empty to delete matching sequences.",
+        "Apply the operation, check the replacement count, and copy the result."
+      ],
+      "example": {
+        "input": "banana; find ana; replace X",
+        "output": "bXna",
+        "explanation": "Consuming the first ana match prevents the overlapping occurrence from matching, so the count is one."
+      },
+      "issues": [
+        "Searching is case sensitive and literal; a dot is not a regular-expression wildcard.",
+        "An empty search is invalid; matches are consumed left to right without overlap or rescanning replacements."
+      ]
+    }
+  },
+  "text-diff": {
+    "tr": {
+      "steps": [
+        "Eski sürümü özgün, yeni sürümü güncellenmiş metin alanına yapıştırın.",
+        "Karşılaştırmayı başlatın ve eklenen, silinen, aynı kalan satırları inceleyin.",
+        "İşaretli düz metin çıktısını kopyalayarak değişiklik kaydınıza ekleyin."
+      ],
+      "example": {
+        "input": "original: a\nb; updated: a\nc",
+        "output": "  a\n- b\n+ c",
+        "explanation": "İki boşluk değişmeyen satırı, eksi silinen satırı, artı eklenen satırı belirtir. Satırların taşınması ayrı bir taşıma türü olarak gösterilmez; kaldırma ve ekleme olarak görünebilir."
+      },
+      "issues": [
+        "Karşılaştırma satır düzeyindedir; tek harf değişikliği bile silme ve ekleme olarak görünebilir.",
+        "Harf büyüklüğü ve boşluklar önemlidir; her sürüm en fazla 500 satır olabilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste the earlier version into the original field and the later version into the updated field.",
+        "Run the comparison and inspect added, removed, and unchanged lines.",
+        "Copy the marked plain-text output if you need a record of the changes."
+      ],
+      "example": {
+        "input": "original: a\nb; updated: a\nc",
+        "output": "  a\n- b\n+ c",
+        "explanation": "Two spaces mark an unchanged line, minus marks a removed line, and plus marks an added line."
+      },
+      "issues": [
+        "Comparison operates on whole lines; even one changed character can appear as removal and addition.",
+        "Case and whitespace matter, and each version is limited to 500 lines."
+      ]
+    }
+  },
+  "line-numbering": {
+    "tr": {
+      "steps": [
+        "Numaralandırılacak metni yapıştırın; boş satırları da ihtiyaçlarınıza göre koruyun.",
+        "Başlangıç tam sayısını belirleyin ve ortak genişlik gerekiyorsa sıfırla doldurmayı açın.",
+        "Uygulayın ve numaralarla kaynak metni içeren çıktıyı kopyalayın."
+      ],
+      "example": {
+        "input": "a\nb; start 9; padding on",
+        "output": "09. a\n10. b",
+        "explanation": "Son numara iki basamaklı olduğundan ilk numara da aynı genişliğe sıfırla doldurulur. Nokta ve boşluk, numarayı satır içeriğinden ayıran sabit önektir."
+      },
+      "issues": [
+        "Boş satırlar da numara alır; sondaki satır sonu ek bir boş satır oluşturabilir.",
+        "Başlangıç en az 1, satır sayısı en fazla 10000 ve son numara en fazla 1000000000 olabilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste the text to number, retaining intentional blank lines where required.",
+        "Set the starting integer and enable zero padding if prefixes need a common width.",
+        "Apply numbering and copy the result containing both prefixes and source text."
+      ],
+      "example": {
+        "input": "a\nb; start 9; padding on",
+        "output": "09. a\n10. b",
+        "explanation": "The final number has two digits, so the first number is zero-padded to that same width."
+      },
+      "issues": [
+        "Blank lines also receive numbers; a trailing newline can create an extra numbered empty line.",
+        "Start at 1 or higher; at most 10000 lines and a final number of 1000000000 are allowed."
+      ]
+    }
+  },
+  "age-calculator": {
+    "tr": {
+      "steps": [
+        "Doğum tarihini takvim alanına girin; gün ve ayın doğru olduğunu kontrol edin.",
+        "Yaşın hesaplanacağı referans tarihini seçin; bugünün tarihi başlangıçta doldurulur.",
+        "Hesaplayın; tam yıl, son doğum gününden geçen gün ve toplam günü ayrı okuyun."
+      ],
+      "example": {
+        "input": "birth 2000-02-29; reference 2023-02-28",
+        "output": "23 years; 0 days since birthday; 8400 total days",
+        "explanation": "Artık yıl olmayan 2023 için yıldönümü 28 Şubat olur ve 23 tam yıl tamamlanır."
+      },
+      "issues": [
+        "Referans doğumdan önce olamaz; toplam gün sayısı ayları sabit 30 gün kabul etmez.",
+        "29 Şubat doğumları için artık olmayan yıllarda yıldönümü 28 Şubat kabul edilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter the birth date using the calendar field and verify the month and day.",
+        "Select the reference date for the calculation; today is filled in initially.",
+        "Calculate and read completed years, days since the last birthday, and total days separately."
+      ],
+      "example": {
+        "input": "birth 2000-02-29; reference 2023-02-28",
+        "output": "23 years; 0 days since birthday; 8400 total days",
+        "explanation": "In non-leap 2023 the anniversary is February 28, so twenty-three completed years have elapsed."
+      },
+      "issues": [
+        "The reference cannot precede birth; total days do not assume every month has thirty days.",
+        "A February 29 birth uses February 28 as its anniversary in non-leap years."
+      ]
+    }
+  },
+  "date-difference": {
+    "tr": {
+      "steps": [
+        "Başlangıç ve bitiş tarihlerini takvim alanlarından seçin.",
+        "Her iki ucu da saymak istiyorsanız dahil etme seçeneğini etkinleştirin.",
+        "Hesaplayın; toplam gün ile tam hafta ve kalan gün ayrımını inceleyin."
+      ],
+      "example": {
+        "input": "2026-01-01 → 2026-01-09; inclusive off",
+        "output": "8 days; 1 week; 1 remaining day",
+        "explanation": "Sekiz gün bir tam hafta ve bir kalan gündür; dahil etme açılırsa toplam dokuz olur. Hafta değeri aşağı yuvarlanan tam haftaları gösterir; kalan gün bu toplamın üzerine eklenir."
+      },
+      "issues": [
+        "Bitiş başlangıçtan önce olamaz; tarihler saat içermeyen takvim günleri olarak karşılaştırılır.",
+        "Dahil etme kapalıyken aynı tarih sıfır gün, açıkken bir gün verir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Select the start and end dates in the calendar fields.",
+        "Enable inclusive counting when both endpoints should contribute to the total.",
+        "Calculate and inspect total days alongside the complete-week and remaining-day breakdown."
+      ],
+      "example": {
+        "input": "2026-01-01 → 2026-01-09; inclusive off",
+        "output": "8 days; 1 week; 1 remaining day",
+        "explanation": "Eight days form one complete week plus one remaining day; inclusive counting would make the total nine."
+      },
+      "issues": [
+        "The end cannot precede the start; inputs are compared as calendar dates without times of day.",
+        "Identical dates give zero days normally and one day when inclusive counting is enabled."
+      ]
+    }
+  },
+  "countdown-timer": {
+    "tr": {
+      "steps": [
+        "Hedef tarih ve saati cihazınızın yerel saatine göre seçin.",
+        "Başlatın ve kalan gün, saat, dakika, saniye alanlarını izleyin.",
+        "Gerektiğinde durdurun; hedefi değiştirirseniz yeni hedef için yeniden başlatın."
+      ],
+      "example": {
+        "input": "target is exactly 90 seconds after now",
+        "output": "0 days; 0 hours; 1 minute; 30 seconds",
+        "explanation": "Bu sabit zaman farkının gösterimidir; canlı sayaç zaman geçtikçe azalır ve saniyeyi yukarı yuvarlar. Hedefe ulaşıldığında gösterim sıfırda durur; durdurmak seçili hedef tarihi değiştirmez."
+      },
+      "issues": [
+        "Hedef geçmişteyse sayaç sıfır gösterir; negatif süre üretmez.",
+        "Yerel saat ve yaz saati geçişleri önemlidir; bulunmayan bir yerel saat reddedilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Choose a target date and time in the device’s local time zone.",
+        "Start the countdown and monitor its day, hour, minute, and second fields.",
+        "Stop when needed; editing the target requires starting the new countdown again."
+      ],
+      "example": {
+        "input": "target is exactly 90 seconds after now",
+        "output": "0 days; 0 hours; 1 minute; 30 seconds",
+        "explanation": "This describes a fixed time difference; the live result decreases with elapsed time and rounds seconds up."
+      },
+      "issues": [
+        "A target in the past displays zero rather than a negative duration.",
+        "Local time and daylight-saving transitions matter; a local clock time that does not exist is rejected."
+      ]
+    }
+  },
+  "slug-generator": {
+    "tr": {
+      "steps": [
+        "Başlığı veya kısa ifadeyi metin alanına yapıştırın.",
+        "İşlemi uygulayın ve oluşan küçük harfli, tireyle ayrılmış değeri inceleyin.",
+        "Sonucu kopyalayın; kullanacağınız URL veya dosya adının diğer kurallarını ayrıca kontrol edin."
+      ],
+      "example": {
+        "input": "İstanbul & Çığ Testi!",
+        "output": "istanbul-cig-testi",
+        "explanation": "Türkçe harfler sadeleştirilir; ampersant ve boşluklar tek tireye dönüşür, son ünlem kaldırılır. Latin dışı harfler korunabildiğinden çıktı her zaman yalnız ASCII karakterlerinden oluşmaz; hedef sistemin kabulünü ayrıca kontrol edin."
+      },
+      "issues": [
+        "Araç Türkçe harfleri ve bazı Latin harflerini sadeleştirir; bütün alfabeleri Latinceye çevirmez.",
+        "Noktalama ve boşluk dizileri tireye dönüşür; baştaki ve sondaki tireler kaldırılır."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste a heading or short phrase into the text field.",
+        "Apply the operation and inspect the lowercase, hyphen-separated result.",
+        "Copy it and separately check any additional rules for the destination URL or filename."
+      ],
+      "example": {
+        "input": "İstanbul & Çığ Testi!",
+        "output": "istanbul-cig-testi",
+        "explanation": "Turkish letters are simplified; ampersand and spaces collapse into separators, and the final punctuation is removed."
+      },
+      "issues": [
+        "Turkish and selected Latin letters are simplified; other scripts are not universally transliterated into Latin.",
+        "Runs of punctuation and whitespace become hyphens, and leading or trailing hyphens are removed."
+      ]
+    }
+  },
+  "reverse-text": {
+    "tr": {
+      "steps": [
+        "Ters çevrilecek metni alana yapıştırın; satır sonlarını da girdi olarak düşünün.",
+        "İşlemi uygulayın ve görünen karakterlerin ters sıraya geçtiğini kontrol edin.",
+        "Sonucu kopyalayın; aynı işlemi yeniden uygulamak özgün sırayı geri getirir."
+      ],
+      "example": {
+        "input": "A👩‍💻B",
+        "output": "B👩‍💻A",
+        "explanation": "Birleşik emoji tek grafem olarak yer değiştirir; içindeki kod noktaları ayrı ayrı ters çevrilmez. Satır sonları da yer değiştirdiği için çok satırlı metnin satır düzeni ters görünebilir; bu beklenen dönüşümdür."
+      },
+      "issues": [
+        "Araç kelimelerin sırasını ayrı ayrı değiştirmez; bütün metnin karakter sırasını ters çevirir.",
+        "Birleşik emoji ve aksan kümeleri birlikte tutulur; bu işlem için tarayıcıda Intl.Segmenter desteği gerekir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste the text to reverse, remembering that line breaks are part of the input.",
+        "Apply the operation and inspect the reversed order of visible characters.",
+        "Copy the result; applying the same operation again restores its original order."
+      ],
+      "example": {
+        "input": "A👩‍💻B",
+        "output": "B👩‍💻A",
+        "explanation": "The combined emoji moves as one grapheme; its internal code points are not reversed independently."
+      },
+      "issues": [
+        "The tool reverses the whole text rather than reversing word order as a separate operation.",
+        "Combined emoji and accent clusters stay together; the browser must support Intl.Segmenter for this operation."
+      ]
+    }
+  },
+  "whitespace-cleaner": {
+    "tr": {
+      "steps": [
+        "Düzeltilecek metni yapıştırın; girintilerin korunup korunmayacağına karar verin.",
+        "Satırları koruma seçeneğini açık tutun veya tek satır istiyorsanız kapatın.",
+        "Uygulayın ve kopyalamadan önce paragraf sınırlarını ve boş satırları kontrol edin."
+      ],
+      "example": {
+        "input": "  a   b\n  c  ; preserve lines on",
+        "output": "a b\nc",
+        "explanation": "Her satırın kenarları kırpılır, art arda gelen yatay boşluklar tek boşluk olur ve satır sınırı korunur."
+      },
+      "issues": [
+        "Satırları korumak girintiyi korumaz; her satırın kenar boşlukları kırpılır ve iç boşluklar birleşir.",
+        "Tek satır modunda satır sonları da boşluğa dönüşür; kod veya biçime duyarlı veriyi dikkatle inceleyin."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste the text to clean and decide whether line boundaries need to remain.",
+        "Keep preserving lines enabled, or disable it to produce one continuous line.",
+        "Apply cleaning and inspect paragraph boundaries and empty lines before copying."
+      ],
+      "example": {
+        "input": "  a   b\n  c  ; preserve lines on",
+        "output": "a b\nc",
+        "explanation": "Each line is trimmed, repeated horizontal whitespace becomes one space, and the line boundary remains."
+      },
+      "issues": [
+        "Preserving lines does not preserve indentation: each line is trimmed and internal whitespace is collapsed.",
+        "Single-line mode turns line breaks into spaces too; review code or other formatting-sensitive data carefully."
+      ]
+    }
+  },
+  "discount-calculator": {
+    "tr": {
+      "steps": [
+        "Başlangıç fiyatını para birimi sembolü olmadan sayı olarak girin.",
+        "İndirim oranını 0 ile 100 arasında yazıp hesaplayın.",
+        "Son fiyat ve tasarruf tutarını ayrı okuyun; çıktı iki ondalık basamak gösterir."
+      ],
+      "example": {
+        "input": "price 200; discount 15",
+        "output": "final 170.00; saved 30.00",
+        "explanation": "200 × 15/100 = 30 tasarruf edilir; başlangıç fiyatından çıkarılınca 170 kalır. Çıktıdaki iki ondalık basamak görüntüleme biçimidir; fiyatı ve indirim oranını aynı para tutarı gibi girmeyin."
+      },
+      "issues": [
+        "Araç ardışık indirim veya vergi uygulamaz; tek oranın başlangıç fiyatına etkisini hesaplar.",
+        "Negatif fiyat ve yüzde 100 üzerindeki indirim geçersizdir; para birimi dönüşümü yapılmaz."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter the original price as a number without a currency symbol.",
+        "Enter a discount rate from 0 to 100 and calculate.",
+        "Read the final price and saved amount separately; both display two decimal places."
+      ],
+      "example": {
+        "input": "price 200; discount 15",
+        "output": "final 170.00; saved 30.00",
+        "explanation": "The saving is 200 × 15/100 = 30, leaving a final price of 170 after subtraction."
+      },
+      "issues": [
+        "The tool applies one discount to the original price; it does not automatically stack discounts or add tax.",
+        "A negative price or discount over 100 percent is invalid; no currency conversion takes place."
+      ]
+    }
+  },
+  "proportion-calculator": {
+    "tr": {
+      "steps": [
+        "A/B = C/D eşitliğindeki bilinen üç değeri ilgili alanlara girin.",
+        "Bulunmasını istediğiniz tek alanı tamamen boş bırakın.",
+        "Hesaplayın; sonuçta boş bırakılan harfin ve hesaplanan değerin eşleştiğini kontrol edin."
+      ],
+      "example": {
+        "input": "A=2; B=3; C=4; D blank",
+        "output": "D = 6",
+        "explanation": "2/3 = 4/6 eşitliğini sağlayan eksik payda altıdır; araç yalnızca bu alanı çözer. Ondalık giriş desteklenir; her alanın aynı orantı ilişkisindeki doğru konuma yazılması matematiksel sonucu belirler."
+      },
+      "issues": [
+        "İki alanı boş bırakmak veya bütün alanları doldurmak tek bilinmeyen koşulunu sağlamaz.",
+        "Paydalar sıfır olamaz; bazı sıfırlı birleşimler tekil çözüm vermediği için reddedilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter the three known values in the A/B = C/D relationship.",
+        "Leave exactly one field completely empty to identify the unknown.",
+        "Calculate and confirm the result letter identifies the field you left blank."
+      ],
+      "example": {
+        "input": "A=2; B=3; C=4; D blank",
+        "output": "D = 6",
+        "explanation": "The missing denominator is six because 2/3 equals 4/6; the tool solves only that selected unknown."
+      },
+      "issues": [
+        "Leaving two fields blank or filling all four does not satisfy the one-unknown requirement.",
+        "Denominators cannot be zero, and certain zero combinations are rejected because they have no unique solution."
+      ]
+    }
+  },
+  "speed-distance-time": {
+    "tr": {
+      "steps": [
+        "Hız, mesafe veya süre modundan hesaplanacak büyüklüğü seçin.",
+        "Diğer iki büyüklüğü girin ve her alan için uygun birimleri belirleyin.",
+        "Hesaplayın ve sonuç biriminin seçtiğiniz hedef birim olduğunu kontrol edin."
+      ],
+      "example": {
+        "input": "speed mode; 150 km; 2 h; km/h output",
+        "output": "75 km/h",
+        "explanation": "Mesafe süreye bölünür: 150 kilometre / 2 saat = saatte 75 kilometre. Hedef büyüklüğün alanı kapalıdır; o değeri ayrıca doldurmanız gerekmez."
+      },
+      "issues": [
+        "Süre hesaplamak için hız, hız hesaplamak için süre sıfırdan büyük olmalıdır.",
+        "Sabit hız varsayılır; mola, trafik ve hız değişimi hesaba katılmaz, negatif değerler kabul edilmez."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Choose whether to calculate speed, distance, or time.",
+        "Enter the other two quantities and select the appropriate unit for each field.",
+        "Calculate and confirm that the output unit matches your requested destination unit."
+      ],
+      "example": {
+        "input": "speed mode; 150 km; 2 h; km/h output",
+        "output": "75 km/h",
+        "explanation": "Dividing distance by time gives 150 kilometres / 2 hours = 75 kilometres per hour."
+      },
+      "issues": [
+        "Speed must be positive when calculating time, and time must be positive when calculating speed.",
+        "The calculation assumes constant speed; stops, traffic, and acceleration are not modelled, and negative values are rejected."
+      ]
+    }
+  },
+  "reading-time": {
+    "tr": {
+      "steps": [
+        "Okunacak metni alana yapıştırın; dahil edilmeyecek notları önce çıkarın.",
+        "Dakikadaki kelime hızını 80–1000 arasında tam sayı olarak belirleyin.",
+        "Uygulayın; kelime toplamını ve yukarı yuvarlanan saniye tahminini birlikte okuyun."
+      ],
+      "example": {
+        "input": "one two three four; 200 wpm",
+        "output": "4 words; 2 seconds",
+        "explanation": "4 × 60 / 200 = 1,2 saniye hesaplanır ve çıktı iki saniyeye yukarı yuvarlanır. Aynı metinde hızı artırmak tahmini süreyi azaltır; kelime sayısını değiştirmez."
+      },
+      "issues": [
+        "Bu tahmin anlama, duraklama veya görsel inceleme süresini ayrıca ölçmez.",
+        "Kelime ayırımı sayfanın dili ve tarayıcı segmentasyonuna bağlıdır; boşluk sayısı doğrudan kelime sayısı değildir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste the text to be read, removing any notes that should not contribute.",
+        "Set an integer reading speed between 80 and 1000 words per minute.",
+        "Apply the calculation and inspect both the word total and rounded-up seconds estimate."
+      ],
+      "example": {
+        "input": "one two three four; 200 wpm",
+        "output": "4 words; 2 seconds",
+        "explanation": "4 × 60 / 200 is 1.2 seconds, which is rounded up to two seconds in the output."
+      },
+      "issues": [
+        "The estimate does not separately measure comprehension, pauses, or time spent inspecting images.",
+        "Word boundaries depend on page language and browser segmentation; counting spaces is not equivalent to counting words."
+      ]
+    }
+  },
+  "word-frequency": {
+    "tr": {
+      "steps": [
+        "İncelenecek metni yapıştırın; başlık ve alıntıların da sayılacağını unutmayın.",
+        "İşlemi uygulayın ve kelime ile tekrar sayısını gösteren satırları inceleyin.",
+        "En sık kelimeleri üstte gösteren listeyi kopyalayın; çıktı en fazla 100 kelime içerir."
+      ],
+      "example": {
+        "input": "Cat cat dog (en)",
+        "output": "cat\t2\ndog\t1",
+        "explanation": "İki Cat yazımı küçük harfte aynı anahtara dönüşür; dog bir kez geçer ve ikinci sırada yer alır. Çıktıdaki sekme kelimeyle tekrar sayısını ayırır."
+      },
+      "issues": [
+        "Büyük/küçük harfler sayfa diline göre birleştirilir; sözcük kökleri veya eş anlamlılar birleştirilmez.",
+        "Eşit sayılar dilin alfabetik sırasıyla çözülür; yaygın bağlaçlar otomatik çıkarılmaz."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste the text to analyse, including headings and quotations only if they should count.",
+        "Apply the operation and inspect rows containing a word and its occurrence count.",
+        "Copy the list ordered by descending frequency; at most 100 distinct words are returned."
+      ],
+      "example": {
+        "input": "Cat cat dog (en)",
+        "output": "cat\t2\ndog\t1",
+        "explanation": "Both Cat spellings normalize to the same lowercase key; dog occurs once and appears after cat."
+      },
+      "issues": [
+        "Case variants merge according to the page language; stemming and synonym grouping are not performed.",
+        "Ties use language-sensitive alphabetical order, and common stop words are not automatically removed."
+      ]
+    }
+  },
+  "random-list-picker": {
+    "tr": {
+      "steps": [
+        "Adayları her satıra bir öğe gelecek şekilde yapıştırın.",
+        "Seçilecek adedi 1–100 arasında ve dolu satır sayısını aşmayacak biçimde girin.",
+        "Seçimi çalıştırın ve çıkan satırları kopyalayın; yeniden çalıştırma yeni seçim yapar."
+      ],
+      "example": {
+        "input": "red\nblue\ngreen; count 2",
+        "output": "2 selected rows, e.g. blue\nred",
+        "explanation": "Bu koşullu örnektir; hangi iki satırın geleceği sabit değildir, ancak farklı aday satırları seçilir."
+      },
+      "issues": [
+        "Boş satırlar atılır ve kenar boşlukları kırpılır; aynı metni taşıyan iki satır iki adaydır.",
+        "Seçim satırları yerine koymadan alır; aynı yazılı sonuç, yinelenen aday satırlarından gelebilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste the candidates with one item on each line.",
+        "Choose a count from 1 to 100 that does not exceed the number of nonempty lines.",
+        "Run the draw and copy its selected lines; running it again performs another draw."
+      ],
+      "example": {
+        "input": "red\nblue\ngreen; count 2",
+        "output": "2 selected rows, e.g. blue\nred",
+        "explanation": "This is a conditional sample; the specific two rows are not fixed, but distinct candidate rows are selected."
+      },
+      "issues": [
+        "Empty lines are discarded and edges trimmed; two lines with identical text remain two candidates.",
+        "Rows are selected without replacement; repeated output text can still come from duplicate candidate rows."
+      ]
+    }
+  },
+  "stopwatch": {
+    "tr": {
+      "steps": [
+        "Başlat düğmesine basın ve dakika, saniye, onda bir saniye gösterimini izleyin.",
+        "Duraklatın; daha sonra başlatarak birikmiş süreden devam edin.",
+        "Yeni ölçüm için sıfırla düğmesini kullanın; önceki ölçüm sıfırlanır."
+      ],
+      "example": {
+        "input": "elapsed 1234 milliseconds",
+        "output": "00:01.2",
+        "explanation": "Bu sabit geçen süre örneğidir; çalışan sayaç devam eder ve onda birlik basamak aşağı kesilir. Bir saniyenin altındaki ölçümler onda birlik basamakta görünür; sıfırlama duraklatılmış süreyi de tamamen siler."
+      },
+      "issues": [
+        "Bu araç tur kaydı üretmez; görünen değer tek birikmiş süreyi gösterir.",
+        "Ekran güncellemeleri arka planda gecikebilir; gösterim yuvarlanmış onda birlik dilimlerdir, laboratuvar ölçümü değildir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Press Start and observe the minutes, seconds, and tenths display.",
+        "Pause the measurement and press Start again to continue from the accumulated time.",
+        "Use Reset for a fresh measurement; the previous elapsed value is cleared."
+      ],
+      "example": {
+        "input": "elapsed 1234 milliseconds",
+        "output": "00:01.2",
+        "explanation": "This is a fixed elapsed-time example; the running timer continues, and the tenths digit is truncated."
+      },
+      "issues": [
+        "The tool does not create lap records; its display represents one accumulated duration.",
+        "Background rendering may be delayed; tenths are display intervals rather than a guarantee of laboratory timing precision."
+      ]
+    }
+  },
+  "pomodoro-timer": {
+    "tr": {
+      "steps": [
+        "Çalışmayı 1–180, molayı 1–60 tam dakika arasında ayarlayın.",
+        "Çalışma veya mola aşamasını seçin ve başlat düğmesine basın.",
+        "Gerektiğinde duraklatın ya da yeni süre için sıfırlayın; biten aşamadan sonra seçimi kendiniz değiştirin."
+      ],
+      "example": {
+        "input": "work 25; rest 5; phase work; before starting",
+        "output": "25:00",
+        "explanation": "Seçili çalışma aşamasının başlangıç gösterimi 25 dakikadır; canlı değer başlatıldıktan sonra azalır. Mola aşamasını seçerseniz başlangıç gösterimi mola alanındaki değeri kullanır; çalışma süresi alanını kullanmaz."
+      },
+      "issues": [
+        "Araç aşamaları otomatik döngüye sokmaz; çalışma bitince mola kendiliğinden başlamaz.",
+        "Ayar değiştirmek çalışan süreyi sıfırlar; arka plan sekmesinde gösterim güncellemeleri gecikebilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Set work to 1–180 whole minutes and rest to 1–60 whole minutes.",
+        "Choose the work or rest phase and press Start.",
+        "Pause or reset when needed; after a phase ends, choose the next phase yourself."
+      ],
+      "example": {
+        "input": "work 25; rest 5; phase work; before starting",
+        "output": "25:00",
+        "explanation": "Before starting, the selected work phase displays twenty-five minutes; the live value decreases after Start."
+      },
+      "issues": [
+        "Phases do not cycle automatically; completing work does not automatically start the rest phase.",
+        "Changing options resets the timer, and background-tab display updates can be delayed."
+      ]
+    }
+  },
+  "coin-and-dice": {
+    "tr": {
+      "steps": [
+        "Yazı tura veya altı yüzlü zar modunu seçin.",
+        "Atış adedini 1–100 arasında tam sayı olarak belirleyin.",
+        "Çekilişi çalıştırın; her satır bir atışı gösterir, sonucu isterseniz kopyalayın."
+      ],
+      "example": {
+        "input": "dice; count 3",
+        "output": "3 integers from 1 to 6, e.g. 2\n2\n5",
+        "explanation": "Örnek olası bir çekiliştir; tekrar mümkündür ve her sonuç 1–6 aralığında kalır. Para modunda sayılar yerine yerelleştirilmiş yazı veya tura adları gösterilir."
+      },
+      "issues": [
+        "Aynı yüz art arda gelebilir; atışlar önceki sonuçları listeden çıkarmaz.",
+        "Kısa bir dizide dengeli dağılım beklemeyin; örnek bir sayı dizisi sonraki çekiliş için vaat değildir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Choose coin mode or the six-sided dice mode.",
+        "Set the number of draws to an integer from 1 to 100.",
+        "Run the draw; each output line represents one throw, which you can copy."
+      ],
+      "example": {
+        "input": "dice; count 3",
+        "output": "3 integers from 1 to 6, e.g. 2\n2\n5",
+        "explanation": "This is one possible draw; repetitions are permitted and every result remains in the range 1–6."
+      },
+      "issues": [
+        "A face can repeat consecutively; later draws do not remove earlier results from the possibilities.",
+        "A short sequence need not be balanced; a sample number sequence is not a prediction for the next draw."
+      ]
+    }
+  },
+  "tip-split-calculator": {
+    "tr": {
+      "steps": [
+        "Hesap tutarını ve eklenecek bahşiş yüzdesini sayı olarak girin.",
+        "Kişi sayısını 1–1000 arasında tam sayı olarak belirleyin.",
+        "Hesaplayın; bahşiş, toplam ve kişi başı tutarları ayrı ayrı inceleyin."
+      ],
+      "example": {
+        "input": "bill 100; tip 10; people 2",
+        "output": "tip 10.00; total 110.00; each 55.00",
+        "explanation": "Yüzde 10 bahşiş 10 eder; 110 toplam iki kişiye eşit bölününce kişi başı 55 olur. Hesabı paylaşan kişilerin eşit pay aldığı varsayılır; farklı sipariş tutarları ayrı ayrı dağıtılmaz."
+      },
+      "issues": [
+        "Bahşiş toplam hesabın yüzdesidir; kişi başı sabit bir ücret olarak yorumlamayın.",
+        "Kişi başı sonuç iki ondalığa yuvarlandığından tekrar çarpıldığında kuruş farkı oluşabilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter the bill amount and the percentage tip to add.",
+        "Set the number of people to a whole number between 1 and 1000.",
+        "Calculate and inspect the tip, final total, and per-person amount separately."
+      ],
+      "example": {
+        "input": "bill 100; tip 10; people 2",
+        "output": "tip 10.00; total 110.00; each 55.00",
+        "explanation": "A ten-percent tip adds 10; dividing the resulting total of 110 equally between two people gives 55 each."
+      },
+      "issues": [
+        "The tip is a percentage of the whole bill rather than a fixed fee for each person.",
+        "Per-person output rounds to two decimals, so multiplying it back may leave a small rounding difference."
+      ]
+    }
+  },
+  "fuel-cost-calculator": {
+    "tr": {
+      "steps": [
+        "Yol mesafesini kilometre olarak girin; gidiş dönüşse toplam mesafeyi kullanın.",
+        "Tüketimi litre/100 km, yakıt fiyatını litre başına tutar olarak yazın.",
+        "Hesaplayın; gereken litreyi ve toplam yakıt maliyetini iki ondalık basamakla okuyun."
+      ],
+      "example": {
+        "input": "distance 300 km; consumption 6 L/100 km; price 2",
+        "output": "18.00 L; cost 36.00",
+        "explanation": "300 × 6 / 100 = 18 litre gerekir; litre başına 2 ile maliyet 36 olur."
+      },
+      "issues": [
+        "Tüketimi km/l olarak girmek ters birim kullanır ve sonucu bozar.",
+        "Sonuç sabit ortalama tüketim varsayar; otoyol ücreti, bakım, park ve trafik etkisi ayrıca eklenmez."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter the trip distance in kilometres, using the full distance for a return trip.",
+        "Enter consumption in litres per 100 km and the fuel price per litre.",
+        "Calculate and inspect required litres and total fuel cost, each shown with two decimals."
+      ],
+      "example": {
+        "input": "distance 300 km; consumption 6 L/100 km; price 2",
+        "output": "18.00 L; cost 36.00",
+        "explanation": "300 × 6 / 100 requires eighteen litres; at two per litre, the estimated fuel cost is thirty-six."
+      },
+      "issues": [
+        "Entering kilometres per litre uses the reciprocal consumption unit and gives an incorrect estimate.",
+        "The estimate assumes constant average consumption; tolls, maintenance, parking, and traffic effects are not separately added."
+      ]
+    }
+  },
+  "add-days-to-date": {
+    "tr": {
+      "steps": [
+        "Başlangıç tarihini takvim alanından seçin ve gün ile ayı kontrol edin.",
+        "Eklenecek tam gün sayısını yazın; geriye gitmek için negatif sayı kullanın.",
+        "Hesaplayın ve YYYY-MM-DD biçimindeki yeni takvim tarihini kopyalayın."
+      ],
+      "example": {
+        "input": "2024-02-28; +2 days",
+        "output": "2024-03-01",
+        "explanation": "2024 artık yıldır; iki gün ilerlemek önce 29 Şubat, ardından 1 Mart tarihine ulaşır. Sıfır gün eklemek başlangıç tarihini aynen döndürür; negatif gün ay ve yıl sınırlarını geriye doğru geçebilir."
+      },
+      "issues": [
+        "Bu araç iş günü hesabı yapmaz; hafta sonu ve tatil günleri de sayılır.",
+        "Gün sayısı kesirli olamaz; sonuç 0001–9999 yıl aralığının dışına çıkamaz."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Select the starting date in the calendar field and verify its month and day.",
+        "Enter a whole number of days, using a negative number to move backwards.",
+        "Calculate and copy the new calendar date in YYYY-MM-DD format."
+      ],
+      "example": {
+        "input": "2024-02-28; +2 days",
+        "output": "2024-03-01",
+        "explanation": "2024 is a leap year, so moving forward two days passes February 29 and reaches March 1."
+      },
+      "issues": [
+        "This is calendar-day arithmetic rather than a working-day calculation; weekends and holidays count.",
+        "Fractional day counts are invalid, and the resulting year must remain between 0001 and 9999."
+      ]
+    }
+  },
+  "prime-number-checker": {
+    "tr": {
+      "steps": [
+        "Kontrol edilecek sayıyı ondalık tam sayı olarak yazın.",
+        "Hesaplamayı çalıştırın ve asal veya asal değil sonucunu okuyun.",
+        "Başka bir sayıyı denemeden önce alanı değiştirip yeniden hesaplayın; eski sonuç temizlenir."
+      ],
+      "example": {
+        "input": "97",
+        "output": "prime",
+        "explanation": "97, 1 ve kendisi dışında pozitif tam bölen taşımadığından asal olarak değerlendirilir. Asal değil sonucu çarpan listesini göstermez; ayrıntılı çarpanlar için asal çarpanlara ayırma aracını kullanabilirsiniz."
+      },
+      "issues": [
+        "0 ve 1 asal değildir; asal sayının tam olarak iki pozitif böleni olmalıdır.",
+        "Giriş 0–1000000000000 aralığında olmalıdır; e gösterimi, işaret veya gereksiz baştaki sıfırlar kabul edilmez."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter the number as an ordinary decimal integer.",
+        "Run the check and read whether the value is prime or not prime.",
+        "To try another number, edit the input and calculate again; the earlier result is cleared."
+      ],
+      "example": {
+        "input": "97",
+        "output": "prime",
+        "explanation": "97 is classified as prime because it has no positive integer divisors other than one and itself."
+      },
+      "issues": [
+        "Zero and one are not prime; a prime has exactly two positive divisors.",
+        "Inputs must be from 0 to 1000000000000; exponent notation, signs, and unnecessary leading zeros are rejected."
+      ]
+    }
+  },
+  "prime-factorization": {
+    "tr": {
+      "steps": [
+        "Çarpanlarına ayrılacak sayıyı en az 2 olan tam sayı olarak girin.",
+        "Hesaplayın ve asal tabanlarla tekrar üslerini gösteren sonucu okuyun.",
+        "Çıktıyı kopyalayın; tabanları üsleri kadar çarparak başlangıç sayısını kontrol edebilirsiniz."
+      ],
+      "example": {
+        "input": "360",
+        "output": "2^3 × 3^2 × 5",
+        "explanation": "360 = 8 × 9 × 5 olduğundan 2 üç, 3 iki, 5 bir kez çarpan olarak görünür."
+      },
+      "issues": [
+        "1 için asal çarpan listesi yoktur; giriş alt sınırı bu nedenle 2 değeridir.",
+        "En büyük değer 1000000000000 olur; kesir, e gösterimi ve baştaki gereksiz sıfırlar reddedilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter an integer of at least two to factorize.",
+        "Calculate and read the result showing prime bases and their repeated-factor exponents.",
+        "Copy the output; multiplying each base its indicated number of times reconstructs the input."
+      ],
+      "example": {
+        "input": "360",
+        "output": "2^3 × 3^2 × 5",
+        "explanation": "Since 360 equals 8 × 9 × 5, its factors contain three twos, two threes, and one five."
+      },
+      "issues": [
+        "One has no prime factor list, so the accepted minimum is two.",
+        "The maximum is 1000000000000; fractions, exponent notation, and unnecessary leading zeros are rejected."
+      ]
+    }
+  },
+  "gcd-lcm-calculator": {
+    "tr": {
+      "steps": [
+        "İki tam sayıyı ayrı alanlara yazın; negatif işaret kullanabilirsiniz.",
+        "Hesaplayın ve EBOB ile EKOK sonuçlarını ayrı okuyun.",
+        "Gerekirse tam sayı sonuçlarını kopyalayın; çok uzun sayılar bilimsel gösterime dönüştürülmez."
+      ],
+      "example": {
+        "input": "-12; 18",
+        "output": "GCD 6; LCM 36",
+        "explanation": "Mutlak değerler 12 ve 18 kullanılır; en büyük ortak bölen 6, en küçük ortak kat 36 olur. İki sıfır girildiğinde iki sonuç da sıfırdır."
+      },
+      "issues": [
+        "İşlem işaret yerine mutlak değerleri kullanır; sonuçlar negatif olmaz.",
+        "Alan başına en fazla 100 rakam kabul edilir; ondalık veya e gösterimi geçersizdir, sıfır varsa EKOK sıfır olur."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter the two integers in separate fields; signed values are allowed.",
+        "Calculate and read the greatest common divisor and least common multiple separately.",
+        "Copy the exact integer results if needed; large values are not converted to scientific notation."
+      ],
+      "example": {
+        "input": "-12; 18",
+        "output": "GCD 6; LCM 36",
+        "explanation": "Using magnitudes twelve and eighteen gives a greatest common divisor of six and least common multiple of thirty-six."
+      },
+      "issues": [
+        "The calculation uses absolute magnitudes rather than signs, so its outputs are nonnegative.",
+        "Each field accepts at most 100 digits; decimals and exponent notation are invalid, and any zero makes the LCM zero."
+      ]
+    }
+  },
+  "anagram-checker": {
+    "tr": {
+      "steps": [
+        "Karşılaştırılacak iki metni ayrı alanlara girin.",
+        "Harf duyarlılığı ve yalnız harf/sayı karşılaştırma seçeneklerini amacınıza göre belirleyin.",
+        "Kontrol edin; aynı karakterlerin aynı tekrar sayısıyla kullanılıp kullanılmadığını gösteren sonucu okuyun."
+      ],
+      "example": {
+        "input": "listen; silent; ignore case and punctuation on",
+        "output": "anagram",
+        "explanation": "İki sözcük aynı altı harfi birer kez içerir; harflerin sırası anagram sonucunu etkilemez. Unicode eşdeğer aksan yazımları normalleştirilir; buna rağmen farklı aksan taşıyan harfler aynı harf olarak kabul edilmez."
+      },
+      "issues": [
+        "Boşluk ve noktalama yalnız ilgili seçenek açıkken çıkarılır; seçenekleri değiştirmek sonucu değiştirebilir.",
+        "Harf küçültme sayfa dilini kullanır; yalnız noktalama kalan boş karşılaştırma girdisi geçersizdir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter the two texts in separate fields.",
+        "Set the case-insensitive and letters/numbers-only options according to your comparison needs.",
+        "Run the check to see whether both texts use the same characters with the same counts."
+      ],
+      "example": {
+        "input": "listen; silent; ignore case and punctuation on",
+        "output": "anagram",
+        "explanation": "Both words contain the same six letters once each; their order does not affect anagram matching."
+      },
+      "issues": [
+        "Spaces and punctuation are removed only with the corresponding option enabled; changing options can change the result.",
+        "Lowercasing follows the page language; an input that becomes empty after filtering is invalid."
+      ]
+    }
+  },
+  "palindrome-checker": {
+    "tr": {
+      "steps": [
+        "İleri ve geri okunmasını karşılaştırmak istediğiniz metni girin.",
+        "Harf küçültme ve yalnız harf/sayı seçeneklerini kullanımınıza göre ayarlayın.",
+        "Kontrol düğmesine basın ve palindrom eşleşme sonucunu okuyun."
+      ],
+      "example": {
+        "input": "Never odd or even; lowercase and letters only on",
+        "output": "palindrome",
+        "explanation": "Boşluklar çıkarılıp harfler küçültülünce neveroddoreven dizisi iki yönde de aynıdır. Örnekte yalnız harfler kalır; rakam içeren girdilerde rakamlar da tutulur ve iki yöndeki karşılaştırmaya katılır."
+      },
+      "issues": [
+        "Boşluk ve noktalama korunursa gündelik bir palindrom cümlesi eşleşmeyebilir.",
+        "Araç anlamı değil görünür karakter dizisini karşılaştırır; seçenekler sonrası boş kalan girdi reddedilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter the text whose forward and reversed readings you want to compare.",
+        "Choose whether to lowercase and whether to keep only letters and numbers.",
+        "Run the check and read the palindrome match result."
+      ],
+      "example": {
+        "input": "Never odd or even; lowercase and letters only on",
+        "output": "palindrome",
+        "explanation": "After removing spaces and lowercasing, neveroddoreven has the same character sequence in both directions."
+      },
+      "issues": [
+        "A familiar palindrome phrase may fail if its spaces and punctuation are retained.",
+        "The tool compares visible character sequences rather than meaning, and rejects input that becomes empty after filtering."
+      ]
+    }
+  },
+  "email-extractor": {
+    "tr": {
+      "steps": [
+        "E-posta adresleri aranacak düz metni yapıştırın.",
+        "Yinelenen adresleri kaldırmak istiyorsanız tekilleştirme seçeneğini açık tutun.",
+        "Çıkar düğmesine basın; bulunan adres sayısını kontrol edip satır listesini kopyalayın."
+      ],
+      "example": {
+        "input": "Mail: alice@EXAMPLE.COM; alice@example.com",
+        "output": "alice@example.com",
+        "explanation": "Alan adı normalleştirilince iki adres eşleşir; tekilleştirme açıkken yalnız ilk sonuç kalır. Aynı adresin birden fazla geçişini saymanız gerekiyorsa tekilleştirmeyi kapatın; sonuçların ilk görülme sırası korunur."
+      },
+      "issues": [
+        "Bu işlem adreslerin varlığını veya posta kabul ettiğini doğrulamaz; yalnız desteklenen yazım biçimlerini ayıklar.",
+        "Alan adları küçük harfe çevrilir; yerel bölümün harf büyüklüğü korunur, Unicode adreslerin tamamı desteklenmez."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Paste the plain text to scan for email addresses.",
+        "Keep the unique option enabled if repeated addresses should appear only once.",
+        "Extract, check the number found, and copy the newline-separated address list."
+      ],
+      "example": {
+        "input": "Mail: alice@EXAMPLE.COM; alice@example.com",
+        "output": "alice@example.com",
+        "explanation": "After domain normalization the addresses match; with uniqueness enabled only the first result is retained."
+      },
+      "issues": [
+        "Extraction does not verify that an address exists or accepts mail; it only recognises supported address syntax.",
+        "Domains are lowercased while the local part keeps its case; not all Unicode email-address forms are supported."
+      ]
+    }
+  },
+  "lorem-ipsum-generator": {
+    "tr": {
+      "steps": [
+        "Paragraf sayısını 1–50 arasında tam sayı olarak belirleyin.",
+        "Her paragraftaki kelime sayısını 5–200 arasında ayarlayın ve üretin.",
+        "Paragraflar arasındaki boş satırları kontrol ederek yer tutucu metni kopyalayın."
+      ],
+      "example": {
+        "input": "1 paragraph; 5 words",
+        "output": "Lorem ipsum dolor sit amet.",
+        "explanation": "İlk beş sözcük alınır, başlangıç harfi büyütülür ve paragrafın sonuna nokta eklenir. Paragraflar iki satır sonuyla ayrılır; aynı ayarlarda tekrar üretmek yeni bir rastgele örnek oluşturmaz."
+      },
+      "issues": [
+        "Bu metin anlamlı içerik yerine düzen denemesi içindir; gerçek açıklama olarak yayımlamadan önce değiştirin.",
+        "Üretim rastgele değildir; aynı ayarlar aynı sözcük akışını verir ve sayılar kesirli olamaz."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Set the paragraph count to an integer between one and fifty.",
+        "Choose five to two hundred words per paragraph and generate the text.",
+        "Inspect the blank lines between paragraphs and copy the placeholder text."
+      ],
+      "example": {
+        "input": "1 paragraph; 5 words",
+        "output": "Lorem ipsum dolor sit amet.",
+        "explanation": "The first five words are used, the initial letter is capitalized, and a period is appended to the paragraph."
+      },
+      "issues": [
+        "The output is for layout testing rather than meaningful copy; replace it before publishing actual explanations.",
+        "Generation is deterministic: identical settings produce the same word stream, and fractional counts are invalid."
+      ]
+    }
+  },
+  "roman-numeral-converter": {
+    "tr": {
+      "steps": [
+        "Ondalıktan Roma rakamına veya ters yönde dönüşüm modunu seçin.",
+        "Ondalıkta 1–3999 arası tam sayı, ters yönde geçerli Roma rakamı girin.",
+        "Dönüştürün ve sonucu kopyalayın; yön değiştirirseniz giriş biçimini de değiştirin."
+      ],
+      "example": {
+        "input": "1994; to Roman",
+        "output": "MCMXCIV",
+        "explanation": "1994, 1000 + 900 + 90 + 4 biçiminde ayrılır ve standart çıkarma çiftleri kullanılır. Ters yönde bu standart yazımı girmek yeniden 1994 verir; IV ve VI aynı değer değildir."
+      },
+      "issues": [
+        "Sıfır, negatifler ve 3999 üzeri bu Roma rakamı gösteriminde desteklenmez.",
+        "Roma girişinde IIII gibi standart dışı yazımlar kabul edilmez; küçük harf ise kabul edilir."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Select decimal-to-Roman conversion or the reverse direction.",
+        "Enter an integer from 1 to 3999, or a valid Roman numeral in reverse mode.",
+        "Convert and copy the result; changing direction also requires the corresponding input format."
+      ],
+      "example": {
+        "input": "1994; to Roman",
+        "output": "MCMXCIV",
+        "explanation": "1994 decomposes as 1000 + 900 + 90 + 4, using the standard subtractive pairs in its Roman representation."
+      },
+      "issues": [
+        "Zero, negative numbers, and values above 3999 are outside this Roman-numeral representation.",
+        "Noncanonical spellings such as IIII are rejected, although lowercase Roman letters are accepted."
+      ]
+    }
+  },
+  "morse-code-translator": {
+    "tr": {
+      "steps": [
+        "Metinden Morse koduna veya Morse kodundan metne yönünü seçin.",
+        "Metinde A–Z ve 0–9 kullanın; çözmede harf kodlarını boşlukla, kelimeleri / ile ayırın.",
+        "Dönüştürün ve çıktıdaki kelime sınırlarını kontrol ederek kopyalayın."
+      ],
+      "example": {
+        "input": "SOS 2; encode",
+        "output": "... --- ... / ..---",
+        "explanation": "Harfler arasında bir boşluk, kelimeler arasında eğik çizgi bulunur; çözüm büyük harf üretir. Kodlama kaynak metindeki birden çok boşluğu tek kelime sınırına indirir."
+      },
+      "issues": [
+        "Türkçe özel harfler ve noktalama kodlanmaz; önce desteklenen alfabe kullanacak biçimde düzenleyin.",
+        "Eksik harf ayırıcıları veya bilinmeyen nokta/çizgi dizileri çözmeyi geçersiz kılar; / boş kelime oluşturmamalıdır."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Choose text-to-Morse encoding or Morse-to-text decoding.",
+        "Use A–Z and 0–9 for text; when decoding, separate letters with spaces and words with /.",
+        "Convert and check the word boundaries before copying the output."
+      ],
+      "example": {
+        "input": "SOS 2; encode",
+        "output": "... --- ... / ..---",
+        "explanation": "Letters are separated by spaces and words by a slash; decoding this sequence produces uppercase text."
+      },
+      "issues": [
+        "Accented letters and punctuation are not encoded; first edit the source into the supported alphabet.",
+        "Missing letter separators or unknown dot/dash tokens make decoding invalid; slashes must not introduce empty words."
+      ]
+    }
+  },
+  "fraction-calculator": {
+    "tr": {
+      "steps": [
+        "İlk ve ikinci kesrin pay ile paydasını ayrı alanlara girin.",
+        "Toplama, çıkarma, çarpma veya bölme işlemini seçin.",
+        "Hesaplayın; sadeleştirilmiş kesri veya tam sayıya inen sonucu kopyalayın."
+      ],
+      "example": {
+        "input": "1/2 + 1/3",
+        "output": "5/6",
+        "explanation": "Ortak payda altıdır; 3/6 ve 2/6 toplanır, sonuç zaten en sade biçimdedir. Negatif payda varsa işaret paya taşınır; sıfır sonuç tam sayı olarak gösterilir, karma sayıya dönüşüm yapılmaz."
+      },
+      "issues": [
+        "Paydalar sıfır olamaz; bölme işleminde ikinci kesrin payı da sıfır olamaz.",
+        "Bileşenler -1000000000 ile 1000000000 arasında tam sayı olmalıdır; ondalıkları doğrudan kesir bileşeni olarak girmeyin."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter each fraction’s numerator and denominator in the separate fields.",
+        "Choose addition, subtraction, multiplication, or division.",
+        "Calculate and copy the reduced fraction, or integer when its denominator reduces to one."
+      ],
+      "example": {
+        "input": "1/2 + 1/3",
+        "output": "5/6",
+        "explanation": "With a common denominator of six, 3/6 and 2/6 add to 5/6, which is already in lowest terms."
+      },
+      "issues": [
+        "Denominators cannot be zero; division also requires the second numerator to be nonzero.",
+        "Every component must be an integer from -1000000000 to 1000000000; do not enter decimals directly as fraction components."
+      ]
+    }
+  },
+  "decimal-to-fraction": {
+    "tr": {
+      "steps": [
+        "Sonlu ondalık sayıyı alanına yazın; nokta veya virgülü ondalık ayırıcı olarak kullanın.",
+        "Dönüştür düğmesine basın ve sadeleştirilmiş pay ile paydayı inceleyin.",
+        "Kesir çıktısını kopyalayın; tam sayıya sadeleşen sonuç paydasız gösterilir."
+      ],
+      "example": {
+        "input": "-0.125",
+        "output": "-1/8",
+        "explanation": "-125/1000 kesri 125 ile sadeleşir; sonlu ondalık değer yuvarlama yapılmadan kesre çevrilir. Örneğin 0,333 girdisi tam olarak 333/1000 olur; sonsuz tekrarlayan üçler varsayılıp 1/3 sonucu üretilmez."
+      },
+      "issues": [
+        "Tekrarlayan ondalık notasyonu ve e gösterimi kabul edilmez; yazdığınız sonlu basamaklar aynen dönüştürülür.",
+        "En fazla 12 tam ve 12 ondalık basamak kullanılabilir; binlik ayırıcı eklemeyin."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter a finite decimal using a point or comma as its decimal separator.",
+        "Convert and inspect the reduced numerator and denominator.",
+        "Copy the fraction; a result that reduces to an integer is displayed without a denominator."
+      ],
+      "example": {
+        "input": "-0.125",
+        "output": "-1/8",
+        "explanation": "The fraction -125/1000 reduces by 125 to -1/8; the finite decimal is converted without numeric rounding."
+      },
+      "issues": [
+        "Repeating-decimal notation and exponent notation are not accepted; the finite digits entered are converted exactly.",
+        "At most twelve integer digits and twelve fractional digits are allowed; do not add thousands separators."
+      ]
+    }
+  },
+  "random-number-generator": {
+    "tr": {
+      "steps": [
+        "En küçük ve en büyük tam sayıyı -1000000000 ile 1000000000 arasında girin.",
+        "Üretilecek adedi 1–100 arasında seçin ve üret düğmesine basın.",
+        "Her satırda bir sayı bulunan çıktıyı kontrol ederek kopyalayın."
+      ],
+      "example": {
+        "input": "minimum 7; maximum 7; count 3",
+        "output": "7\n7\n7",
+        "explanation": "Sınırlar aynı olduğunda rastgele seçilecek başka değer yoktur; bu örneğin çıktısı bu nedenle sabittir. Sıra korunur; sonuçlar sıralanmaz."
+      },
+      "issues": [
+        "Her iki sınır da dahildir; en küçük değer en büyük değeri aşamaz.",
+        "Tekrarlar mümkündür ve benzersizlik seçeneği yoktur; iki sınır eşitse her satır aynı sabit sayıdır."
+      ]
+    },
+    "en": {
+      "steps": [
+        "Enter integer minimum and maximum values from -1000000000 to 1000000000.",
+        "Choose a result count from one to one hundred and generate the numbers.",
+        "Inspect and copy the output, with one integer displayed on each line."
+      ],
+      "example": {
+        "input": "minimum 7; maximum 7; count 3",
+        "output": "7\n7\n7",
+        "explanation": "Equal endpoints leave only one possible value, so this example has an invariant output rather than a promised random sample."
+      },
+      "issues": [
+        "Both endpoints are included, and the minimum cannot exceed the maximum.",
+        "Repetition is allowed and there is no uniqueness option; equal endpoints make every output row the same fixed integer."
+      ]
+    }
+  }
+}

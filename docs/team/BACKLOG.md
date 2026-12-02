@@ -130,3 +130,9 @@ Rol genişletmesi: yedi TOML profilinin zorunlu alanları, benzersiz adları, do
 | İş | Sahip | Kabul ölçütü | Durum |
 |---|---|---|---|
 | GROW-004 | Koordinatör + SEO/içerik + kalite | ads.txt/crawler/index kontrolleri, gerçek örneklerle 5 dilde 15 odak araç rehberi, TR/EN çalışma yöntemi sayfaları, bağlantı ve sitemap doğrulaması, yayın sonrası AdSense yeniden incelemesi | Kaynak kontrolleri ve içerik hazır; doğrulama ve yayın sürüyor. ads.txt canlıda doğru ve HTTP200, Google canlı URL testi başarılı; manuel işlem/güvenlik raporlarında sorun yok. Onay ve sıralama kararları Google'a ait. |
+
+## Araç başına içerik ve kullanılabilirlik — 3 Aralık 2026
+
+| İş | Sahip | Kabul ölçütü | Durum |
+|---|---|---|---|
+| GROW-005 | Koordinatör + üç içerik uzmanı + bağımsız kalite | 97 mevcut aracın TR/EN adımları, gerçek örnekleri ve sorun giderme metni; 50 dil yapısal denetimi, somut çeviri düzeltmeleri, mobil/RTL akışları; CI, canlı doğrulama ve AdSense yeniden incelemesi | Uygulama ve doğrulama sürüyor. Yeni araç veya reklam etkinleştirme yok; Google onayı garanti edilmez. |
